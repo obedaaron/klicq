@@ -8,6 +8,9 @@
   <title>Klicqq | Your next creative detour</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="assets/klicqq-icon-192.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://www.youtube-nocookie.com">
+  <link rel="preconnect" href="https://i.ytimg.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
   <script defer src="pwa.js"></script>
   <style>
@@ -20,7 +23,6 @@
     .masthead{height:80px;display:flex;align-items:center;justify-content:space-between;gap:12px}
     .brand{display:flex;align-items:center;gap:9px;font-size:22px;font-weight:800}
     .brand-symbol{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--red);color:var(--dark);transform:rotate(-8deg)}
-    .edition{color:#aaa4cc;font-size:13px}
     .nav{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:600}.nav a:hover{color:var(--sun)}
     .nav .nav-cta{padding:9px 16px;border-radius:99px;background:var(--cream);color:var(--dark)}
     .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:48px 0 80px}
@@ -75,7 +77,7 @@
     .footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:30px 0;font-size:14px}
     .footer-brand{font-weight:800}.footer-note{color:#aaa4cc}.footer-nav{display:flex;flex-wrap:wrap;gap:18px}
     @media(max-width:850px){.hero{grid-template-columns:1fr}.video-list{grid-template-columns:repeat(2,1fr)}.make-links{grid-template-columns:1fr}.watch-head{display:block}.watch-intro{margin-top:14px}}
-    @media(max-width:560px){.edition,.nav a:not(.nav-cta){display:none}.collage{height:470px}.screen,.shuffle-card{width:210px}.collage:hover .card-a{transform:translateX(-82px) rotate(-14deg) scale(.9)}.collage:hover .card-b{transform:translateX(82px) rotate(14deg) scale(.9)}.ribbon{font-size:15px}.timeline{gap:2px}.video-list{gap:10px}}
+    @media(max-width:560px){.nav a:not(.nav-cta){display:none}.collage{height:470px}.screen,.shuffle-card{width:210px}.collage:hover .card-a{transform:translateX(-82px) rotate(-14deg) scale(.9)}.collage:hover .card-b{transform:translateX(82px) rotate(14deg) scale(.9)}.ribbon{font-size:15px}.timeline{gap:2px}.video-list{gap:10px}}
     .shuffle-card{overflow:hidden}.shuffle-card iframe{width:100%;height:100%;border:0}
     .sound{position:absolute;inset:0;width:100%;display:flex;align-items:flex-end;justify-content:flex-end;padding:12px;border:0;background:transparent;cursor:pointer}
     .sound span{padding:5px 10px;border-radius:99px;background:#000a;color:#fff;font:600 12px inherit;font-family:inherit}
@@ -110,13 +112,16 @@
     }
     @keyframes fan-a{to{transform:translateX(-42%) rotate(-15deg) scale(.88)}}
     @keyframes fan-b{to{transform:translateX(42%) rotate(15deg) scale(.88)}}
+    .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .video-image iframe,.screen iframe,.shuffle-card iframe{opacity:0;transition:opacity .4s}
+    .video-image iframe.live,.screen iframe.live,.shuffle-card iframe.live{opacity:1}
+    .sound{z-index:2}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*:not(i),*:after{transition:none!important;animation:none!important}}
   </style>
 </head>
 <body>
   <header class="page masthead">
     <a class="brand" href="index.html" aria-label="Klicqq home"><span class="brand-symbol">k</span>KLICQQ</a>
-    <span class="edition">The creative playground</span>
     <nav class="nav" aria-label="Main navigation"><a href="#watch">Watch</a><a href="#make">Make</a><a href="social.html">Meet</a><a class="nav-cta" href="dashboard.html">Open workspace</a></nav>
   </header>
   <main>
@@ -130,8 +135,8 @@
       </div>
       <div class="collage" aria-label="Preview of vertical clips made with Klicqq">
         <div class="collage-back" aria-hidden="true"></div>
-        <div class="shuffle-card card-a"><iframe src="https://www.youtube-nocookie.com/embed/DTUK9VljnYs?enablejsapi=1&mute=1&controls=0&loop=1&playlist=DTUK9VljnYs&playsinline=1&rel=0" title="5 transition effects" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture"></iframe><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div><div class="shuffle-card card-b"><iframe src="https://www.youtube-nocookie.com/embed/8-6wwHSPyLE?enablejsapi=1&mute=1&controls=0&loop=1&playlist=8-6wwHSPyLE&playsinline=1&rel=0" title="Video transitions tutorial" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture"></iframe><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div>
-        <div class="screen"><iframe src="https://www.youtube-nocookie.com/embed/WUsk2TgJ4Pk?enablejsapi=1&mute=1&controls=0&loop=1&playlist=WUsk2TgJ4Pk&playsinline=1&rel=0" title="How I make smooth transitions" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture"></iframe><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div>
+        <div class="shuffle-card card-a"><img class="poster" src="https://i.ytimg.com/vi/DTUK9VljnYs/hqdefault.jpg" data-id="DTUK9VljnYs" alt="5 transition effects" loading="lazy" decoding="async"><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div><div class="shuffle-card card-b"><img class="poster" src="https://i.ytimg.com/vi/8-6wwHSPyLE/hqdefault.jpg" data-id="8-6wwHSPyLE" alt="Video transitions tutorial" loading="lazy" decoding="async"><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div>
+        <div class="screen"><img class="poster" src="https://i.ytimg.com/vi/WUsk2TgJ4Pk/hqdefault.jpg" data-id="WUsk2TgJ4Pk" alt="How I make smooth transitions" loading="lazy" decoding="async"><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div>
         <div class="sticker" aria-hidden="true">9:16 ready</div><div class="scribble" aria-hidden="true">✂ cut here</div>
       </div>
     </section>
@@ -144,10 +149,10 @@
           <span class="timeline" aria-hidden="true"><i style="--h:30%"></i><i style="--h:45%"></i><i style="--h:35%"></i><i class="hot" style="--h:80%"></i><i class="hot" style="--h:100%"></i><i class="hot" style="--h:70%"></i><i style="--h:40%"></i><i style="--h:25%"></i><i style="--h:50%"></i><i style="--h:35%"></i><i class="hot" style="--h:75%"></i><i class="hot" style="--h:92%"></i><i style="--h:45%"></i><i style="--h:30%"></i><i style="--h:55%"></i><i class="hot" style="--h:85%"></i><i class="hot" style="--h:65%"></i><i style="--h:35%"></i><i style="--h:20%"></i></span>
         </a>
         <div class="video-list">
-          <div class="video-item"><div class="video-image"><iframe src="https://www.youtube-nocookie.com/embed/28ZibdpfJxE?enablejsapi=1&mute=1&controls=0&loop=1&playlist=28ZibdpfJxE&playsinline=1&rel=0" title="Transition shooting tutorial" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture"></iframe><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div><div class="video-info"><strong>Shooting</strong><a href="https://www.youtube.com/shorts/28ZibdpfJxE" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div></div>
-          <div class="video-item"><div class="video-image"><iframe src="https://www.youtube-nocookie.com/embed/B2fj9lNx1_k?enablejsapi=1&mute=1&controls=0&loop=1&playlist=B2fj9lNx1_k&playsinline=1&rel=0" title="Smooth transitions for beginners" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture"></iframe><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div><div class="video-info"><strong>Editing</strong><a href="https://www.youtube.com/shorts/B2fj9lNx1_k" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div></div>
-          <div class="video-item"><div class="video-image"><iframe src="https://www.youtube-nocookie.com/embed/-Mt1_4bdu2I?enablejsapi=1&mute=1&controls=0&loop=1&playlist=-Mt1_4bdu2I&playsinline=1&rel=0" title="3 creative transitions" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture"></iframe><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div><div class="video-info"><strong>Ideas</strong><a href="https://www.youtube.com/shorts/-Mt1_4bdu2I" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div></div>
-          <div class="video-item"><div class="video-image"><iframe src="https://www.youtube-nocookie.com/embed/bcmPnGCh6p4?enablejsapi=1&mute=1&controls=0&loop=1&playlist=bcmPnGCh6p4&playsinline=1&rel=0" title="The Shorts Align tool" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture"></iframe><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div><div class="video-info"><strong>Tools</strong><a href="https://www.youtube.com/shorts/bcmPnGCh6p4" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div></div>
+          <div class="video-item"><div class="video-image"><img class="poster" src="https://i.ytimg.com/vi/28ZibdpfJxE/hqdefault.jpg" data-id="28ZibdpfJxE" alt="Transition shooting tutorial" loading="lazy" decoding="async"><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div><div class="video-info"><strong>Shooting</strong><a href="https://www.youtube.com/shorts/28ZibdpfJxE" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div></div>
+          <div class="video-item"><div class="video-image"><img class="poster" src="https://i.ytimg.com/vi/B2fj9lNx1_k/hqdefault.jpg" data-id="B2fj9lNx1_k" alt="Smooth transitions for beginners" loading="lazy" decoding="async"><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div><div class="video-info"><strong>Editing</strong><a href="https://www.youtube.com/shorts/B2fj9lNx1_k" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div></div>
+          <div class="video-item"><div class="video-image"><img class="poster" src="https://i.ytimg.com/vi/-Mt1_4bdu2I/hqdefault.jpg" data-id="-Mt1_4bdu2I" alt="3 creative transitions" loading="lazy" decoding="async"><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div><div class="video-info"><strong>Ideas</strong><a href="https://www.youtube.com/shorts/-Mt1_4bdu2I" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div></div>
+          <div class="video-item"><div class="video-image"><img class="poster" src="https://i.ytimg.com/vi/bcmPnGCh6p4/hqdefault.jpg" data-id="bcmPnGCh6p4" alt="The Shorts Align tool" loading="lazy" decoding="async"><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div><div class="video-info"><strong>Tools</strong><a href="https://www.youtube.com/shorts/bcmPnGCh6p4" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div></div>
         </div>
       </div>
     </section>
@@ -164,40 +169,68 @@
 <script>
   (() => {
     const players = [...document.querySelectorAll('.sound')].map(button => ({
-      button, frame: button.previousElementSibling, visible: false, ready: false, sound: false
+      button, box: button.parentElement, poster: button.previousElementSibling,
+      frame: null, visible: false, ready: false, sound: false
     }));
-    const send = (p, func) => p.frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*');
+    const post = (p, data) => p.frame.contentWindow.postMessage(JSON.stringify(data), '*');
+    const command = (p, func) => post(p, { event: 'command', func, args: [] });
     const update = p => {
       if (!p.visible || document.hidden) p.sound = false;
       p.button.setAttribute('aria-pressed', p.sound);
       p.button.firstElementChild.textContent = p.sound ? '🔊 Sound on' : '🔇 Sound off';
       if (!p.ready) return;
-      send(p, p.sound ? 'unMute' : 'mute');
-      send(p, p.visible && !document.hidden ? 'playVideo' : 'pauseVideo');
+      command(p, p.sound ? 'unMute' : 'mute');
+      command(p, p.visible && !document.hidden ? 'playVideo' : 'pauseVideo');
+    };
+    // Build a player only when its card is first seen.
+    const load = p => {
+      if (p.frame) return;
+      const id = p.poster.dataset.id;
+      const frame = document.createElement('iframe');
+      frame.title = p.poster.alt;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.src = `https://www.youtube-nocookie.com/embed/${id}?enablejsapi=1&mute=1&controls=0&loop=1&playlist=${id}&playsinline=1&rel=0`;
+      frame.onload = () => {
+        let tries = 0;
+        const timer = setInterval(() => {
+          if (p.ready || ++tries > 20) return clearInterval(timer);
+          post(p, { event: 'listening' });
+        }, 250);
+        // Show the player anyway if it never reports that it is playing.
+        setTimeout(() => frame.classList.add('live'), 4000);
+      };
+      p.frame = frame;
+      p.box.insertBefore(frame, p.button);
     };
     addEventListener('message', e => {
-      const p = players.find(p => p.frame.contentWindow === e.source);
-      if (p && !p.ready) { p.ready = true; update(p); }
+      const p = players.find(p => p.frame && p.frame.contentWindow === e.source);
+      if (!p) return;
+      if (!p.ready) { p.ready = true; update(p); }
+      try {
+        if (JSON.parse(e.data).info?.playerState === 1) p.frame.classList.add('live');
+      } catch {}
     });
-    // Ask each player to report in until it answers.
-    const timer = setInterval(() => {
-      const waiting = players.filter(p => !p.ready);
-      if (!waiting.length) return clearInterval(timer);
-      waiting.forEach(p => p.frame.contentWindow.postMessage('{"event":"listening"}', '*'));
-    }, 500);
-    const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
-      const p = players.find(p => p.frame === entry.target);
-      p.visible = entry.intersectionRatio >= 0.5;
-      update(p);
-    }), { threshold: [0, 0.5] });
-    players.forEach(p => {
-      watcher.observe(p.frame);
-      p.button.addEventListener('click', () => {
-        const on = !p.sound;
-        players.forEach(other => { other.sound = other === p && on; update(other); });
-      });
-    });
+    const saveData = navigator.connection?.saveData;
+    const start = () => {
+      const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
+        const p = players.find(p => p.box === entry.target);
+        p.visible = entry.intersectionRatio >= 0.5;
+        if (p.visible && !saveData) load(p);
+        update(p);
+      }), { threshold: [0, 0.5] });
+      players.forEach(p => watcher.observe(p.box));
+    };
+    players.forEach(p => p.button.addEventListener('click', () => {
+      const on = !p.sound;
+      p.visible = true;
+      load(p);
+      players.forEach(other => { other.sound = other === p && on; update(other); });
+    }));
     document.addEventListener('visibilitychange', () => players.forEach(update));
+    // Let the page finish loading before any video starts.
+    if (document.readyState === 'complete') start();
+    else addEventListener('load', start);
   })();
   </script>
 </body>
