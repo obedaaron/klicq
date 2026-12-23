@@ -79,6 +79,28 @@
     }
     @media(max-width:540px){body .hero{padding:24px 22px 62px}.cards{grid-template-columns:repeat(2,1fr)}}
     @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    /* quieter look */
+    :root{--bg:#101014;--paper:#18181e;--line:#2a2a33;--muted:#9a9aa6;--ink:#f4f4f6;--lime:#ffd54a}
+    body aside{background:#141419;gap:22px;padding:22px 12px}
+    .mark{transform:none;border-radius:9px;background:var(--lime)}
+    body .new,body .create{border-radius:10px;padding:11px 16px;font-weight:600}
+    .nav-group-title{font-size:12px}
+    body .nav button,body .nav a{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;border:0;border-radius:8px;background:transparent;color:#c4c4ce;font-size:14px}
+    body .nav button:hover,body .nav button.active,body .nav a:hover{background:#22222a;color:#fff}
+    body .nav button.active i{color:var(--lime)}.nav i{color:#80808d}
+    .signin,.top a,.top button:not(.avatar),[id*="signin" i],[class*="sign-in" i]{display:inline-flex!important;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 18px!important;border:1px solid #3a3a46!important;border-radius:10px!important;background:#f4f4f6!important;color:#101014!important;font-weight:600;transition:background .16s}
+    .signin:hover,.top a:hover{background:var(--lime)!important}
+    body h1{font-size:clamp(30px,3.6vw,42px);letter-spacing:-.025em}
+    body .hero,body .hero[data-slide]{min-height:340px;align-items:flex-end;background:#000;border-radius:16px}
+    .hero-video{position:absolute;inset:0;overflow:hidden;container-type:size;pointer-events:none}
+    .hero-video iframe{position:absolute;top:50%;left:50%;width:max(100cqw,177.8cqh);height:max(100cqh,56.25cqw);border:0;transform:translate(-50%,-50%) scale(1.2)}
+    .hero-video:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000d,#0008 55%,#0003)}
+    .art{display:none}
+    .hero-link{border-radius:9px;font-weight:600}
+    body .platform-tool{border-radius:12px;gap:12px}body .platform-tool:hover{transform:none;border-color:#4a4a58}
+    .platform-icon{width:auto;height:auto;place-items:start;background:none;color:var(--lime);font-size:20px}
+    body .card,body .pricing-card,.empty{border-radius:12px}
+    @media(prefers-reduced-motion:reduce){.hero-video iframe{display:none}}
   </style>
 </head>
 <body>
@@ -101,15 +123,16 @@
         <div class="nav-group nav-workspace"><span class="nav-group-title">Workspace</span>
           <button id="navProjects"><i class="fa-solid fa-folder-open"></i> Your projects</button>
           <button id="navHistory"><i class="fa-solid fa-clock-rotate-left"></i> History</button>
+          <a href="pricing.html"><i class="fa-solid fa-tag"></i> Pricing</a>
           <button id="navTrash" class="nav-trash"><i class="fa-solid fa-trash-can"></i> Trash</button>
         </div>
       </nav>
-      <div class="tip"><strong>Your creative workspace</strong>Design, video, and creator tools in one place.</div>
+      <a class="signin" href="profile.html"><i class="fa-regular fa-circle-user"></i> Sign in</a>
     </aside>
     <main>
       <div class="top"><button class="avatar" id="profileButton" data-profile-avatar aria-label="Open your profile" title="Your profile">M</button></div>
-      <section class="greeting"><div><p class="brand-motto">KLICQQ CREATIVE WORKSPACE</p><h1 id="greetingTitle">Create your next idea.</h1><p class="sub">Design, edit, and share from one creative workspace.</p></div><button class="create" id="heroCreate"><i class="fa-solid fa-plus" aria-hidden="true"></i> Klicqq</button></section>
-      <section class="hero" id="heroShowcase" data-slide="design" aria-label="What you can do with Klicqq"><div class="hero-copy" aria-live="polite"><div class="eyebrow" id="heroEyebrow">DESIGN STUDIO</div><h2 id="heroTitle">Design it your way.</h2><p id="heroDescription">Create thumbnails, posts, and graphics with editable text, shapes, colors, and images.</p><div class="hero-actions"><a class="hero-link" id="heroLink" href="editor.html">Open Design Studio →</a></div></div><div class="art" id="heroArt" data-slide="design" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i><small id="heroArtLabel">DESIGN YOUR MOMENT</small></div><div class="hero-controls" role="group" aria-label="Klicqq feature slides"><button class="hero-arrow" id="heroPrevious" type="button" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button><div class="hero-dots" id="heroDots"></div><button class="hero-arrow" id="heroNext" type="button" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button></div></section>
+      <section class="greeting"><div><h1 id="greetingTitle">Create your next idea.</h1><p class="sub">Design, edit, and share from one creative workspace.</p></div><button class="create" id="heroCreate"><i class="fa-solid fa-plus" aria-hidden="true"></i> Klicqq</button></section>
+      <section class="hero" id="heroShowcase" data-slide="design" aria-label="What you can do with Klicqq"><div class="hero-video" aria-hidden="true"><iframe src="https://www.youtube-nocookie.com/embed/5IJYS7oIVgI?autoplay=1&mute=1&loop=1&playlist=5IJYS7oIVgI&controls=0&playsinline=1&rel=0" title="Background video" tabindex="-1" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="hero-copy" aria-live="polite"><div class="eyebrow" id="heroEyebrow">DESIGN STUDIO</div><h2 id="heroTitle">Design it your way.</h2><p id="heroDescription">Create thumbnails, posts, and graphics with editable text, shapes, colors, and images.</p><div class="hero-actions"><a class="hero-link" id="heroLink" href="editor.html">Open Design Studio →</a></div></div><div class="art" id="heroArt" data-slide="design" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i><small id="heroArtLabel">DESIGN YOUR MOMENT</small></div><div class="hero-controls" role="group" aria-label="Klicqq feature slides"><button class="hero-arrow" id="heroPrevious" type="button" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button><div class="hero-dots" id="heroDots"></div><button class="hero-arrow" id="heroNext" type="button" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button></div></section>
       <section class="platform-tools" aria-label="Explore Klicqq tools">
         <a class="platform-tool" href="editor.html?blank=1" style="--c:#ffd54a"><span class="platform-icon"><i class="fa-solid fa-pen-ruler"></i></span><span><strong>Design studio</strong><small>Create thumbnails, posts, flyers, and more.</small></span></a>
         <a class="platform-tool" href="video.html" style="--c:#7ee8c5"><span class="platform-icon"><i class="fa-solid fa-film"></i></span><span><strong>Video studio</strong><small>Edit clips, voiceovers, audio, and captions.</small></span></a>
@@ -121,7 +144,7 @@
         <div class="cards" id="cards"></div>
         <div class="empty" id="empty">Your projects will show up here as you create them. Start with a blank canvas to make your first one.</div>
       </section>
-      <section class="pricing-card" aria-label="Klicqq Pro pricing"><div class="pricing-copy"><span class="pricing-kicker">KLICQQ PRO</span><h2>One creative workspace. One simple plan.</h2><p>Full access to the creator toolkit, built around a $9 monthly membership.</p></div><div class="pricing-price"><strong>$9</strong><span> / month</span></div><span class="pricing-status">Coming soon · billing not active</span></section>
+      <section class="pricing-card" aria-label="Klicqq Pro pricing"><div class="pricing-copy"><span class="pricing-kicker">KLICQQ PRO</span><h2>One creative workspace. One simple plan.</h2><p>Full access to the creator toolkit, built around a $9 monthly membership.</p></div><div class="pricing-price"><strong>$9</strong><span> / month</span></div><a class="hero-link" href="pricing.html">View pricing</a><span class="pricing-status">Coming soon · billing not active</span></section>
     </main>
   </div>
   <div id="quickStartDialog" class="quick-start-dialog" role="dialog" aria-modal="true" aria-labelledby="quickStartTitle" aria-hidden="true"><section class="quick-start-card"><header class="quick-start-heading"><div><p class="eyebrow">KLICQQ WORKSPACE</p><h2 id="quickStartTitle">What would you like to do?</h2><p>Choose a place to start. You can come back here any time.</p></div><button class="btn icon-close" id="closeQuickStart" type="button" aria-label="Close quick start"><i class="fa-solid fa-xmark"></i></button></header><div class="quick-start-options"><button class="quick-start-choice" id="quickStartDesign" type="button"><span class="quick-start-icon"><i class="fa-solid fa-pen-ruler"></i></span><span><strong>Create a design</strong><small>Make a thumbnail, post, flyer, or presentation.</small></span><b aria-hidden="true">→</b></button><button class="quick-start-choice" id="quickStartVideo" type="button"><span class="quick-start-icon"><i class="fa-solid fa-film"></i></span><span><strong>Create a video clip</strong><small>Edit clips, add sound, and prepare a video.</small></span><b aria-hidden="true">→</b></button><button class="quick-start-choice" id="quickStartCreators" type="button"><span class="quick-start-icon"><i class="fa-solid fa-user-group"></i></span><span><strong>Meet new creators</strong><small>Discover creative people and their work.</small></span><b aria-hidden="true">→</b></button></div></section></div>
