@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <title>Klicqq — History</title>
+  <link rel="stylesheet" href="site-theme.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="professional.css?v=0.1.42">
+  <style>
+    body{margin:0;background:#f7f8f5;color:#22231f;font:14px/1.45 Inter,system-ui,sans-serif}
+    .history-app{min-height:100vh;display:grid;grid-template-columns:230px minmax(0,1fr)}
+    .history-sidebar{display:flex;flex-direction:column;gap:22px;padding:24px 15px;background:#fff;border-right:1px solid #e7e9e2}
+    .history-brand{display:flex;align-items:center;gap:9px;padding:0 9px;color:inherit;text-decoration:none;font-size:19px;font-weight:800}
+    .history-brand-mark{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#d9fa68}
+    .history-nav{display:grid;gap:5px}
+    .history-nav a{padding:10px 12px;border-radius:9px;color:#666b60;text-decoration:none;font-size:13px}
+    .history-nav a:hover,.history-nav a.active{background:#f0f5e5;color:#394b16}
+    .history-main{box-sizing:border-box;width:min(1120px,100%);min-width:0;margin:0 auto;padding:18px clamp(16px,2.5vw,30px) 38px}
+    .history-top{display:flex;justify-content:flex-end;min-width:0;margin-bottom:12px}
+    .history-avatar{width:42px;height:42px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#eef2df;color:#27311c;text-decoration:none;font-weight:800}
+    .history-avatar img{width:100%;height:100%;object-fit:cover}
+    .history-heading{display:flex;align-items:end;justify-content:space-between;min-width:0;gap:14px;margin-bottom:15px}
+    .history-heading h1{font-size:36px;line-height:1.1;margin:0 0 6px}.history-heading p{font-size:14px;margin:0} .history-heading h1{margin:0 0 5px;font-size:32px;letter-spacing:-.7px}
+    .history-heading p{margin:0;color:#73776d}
+    .history-controls{display:flex;align-items:center;gap:10px}
+    .history-count{color:#74786f;font-size:12px;white-space:nowrap}
+    .history-clear{padding:9px 13px;border:1px solid #e7d7d3;border-radius:9px;background:#fff;color:#9a3c30;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+    .history-clear:hover{background:#fff4f1;border-color:#e1b7ae}
+    .history-list{display:grid;gap:8px}
+    .history-card{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:12px;padding:9px 11px;min-height:76px;border:1px solid #e5e9e1;border-radius:13px;background:#fff;box-shadow:0 3px 12px #20231f08;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+    .history-card:hover,.history-card:focus-visible{border-color:#cadb99;box-shadow:0 4px 15px #20231f10;outline:none}
+
+    .history-picture{width:76px;height:58px;display:grid;place-items:center;overflow:hidden;border-radius:10px;background:linear-gradient(135deg,#eff4e4,#dfe8d0);color:#536b21;font-size:27px;font-weight:800}
+    .history-picture img,.history-picture video,.history-picture canvas{display:block;width:100%;height:100%;object-fit:cover}
+    .history-copy{display:grid;gap:4px;min-width:0}
+    .history-copy strong{font-size:13px}
+    .history-copy p{margin:0;overflow:hidden;color:#62675d;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+    .history-copy time{color:#85897f;font-size:11px}
+    .history-remove{width:38px;height:38px;border:1px solid #e8e9e3;border-radius:10px;background:#fff;color:#777970;font-size:18px;cursor:pointer}
+    .history-remove:hover{border-color:#e3b5ab;background:#fff4f1;color:#983c31}
+    .history-empty{padding:50px 22px;border:1px dashed #d9ded3;border-radius:15px;background:#fff;color:#767a70;text-align:center}
+    @media(max-width:760px){.history-app{grid-template-columns:68px minmax(0,1fr)}.history-sidebar{align-items:center;padding:17px 5px}.history-brand{padding:0;font-size:0}.history-nav a{width:48px;padding:12px 6px;overflow:hidden;font-size:0;text-align:center}.history-nav a:first-letter{font-size:17px}.history-main{padding:24px 16px 55px}.history-heading{align-items:flex-start;flex-direction:column}.history-controls{width:100%;justify-content:space-between}}
+    @media(max-width:500px){.history-card{grid-template-columns:58px minmax(0,1fr) 32px;gap:8px;padding:8px;min-height:64px}.history-picture{width:58px;height:48px}.history-copy strong{font-size:12px}.history-copy p{font-size:11px}.history-copy time{font-size:10px}.history-remove{width:32px;height:32px}}
+  </style>
+</head>
+<body>
+  <div class="history-app">
+    <aside class="history-sidebar">
+      <a class="history-brand" href="index.html"><span class="history-brand-mark">k</span>Klicqq</a>
+      <nav class="history-nav" aria-label="Workspace navigation">
+        <a href="index.html">⌂ &nbsp; Dashboard</a>
+        <a href="index.html#recentProjects">▧ &nbsp; Your projects</a>
+        <a class="active" href="history.html" aria-current="page">◷ &nbsp; History</a>
+        <a href="trash.html">♲ &nbsp; Trash</a>
+        <a href="social.html">◉ &nbsp; Meet</a>
+        <a href="social.html?view=live">◉ &nbsp; Live</a>
+      </nav>
+    </aside>
+    <main class="history-main">
+      <div class="history-top"><a id="historyAvatar" class="history-avatar" href="social.html?view=profile" data-profile-avatar aria-label="Open your profile">M</a></div>
+      <header class="history-heading">
+        <div><h1>Your history</h1><p>Posts, reactions, follows, stories, and creative work across Klicqq.</p></div>
+        <div class="history-controls"><span id="historyCount" class="history-count"></span><button id="clearHistory" class="history-clear" type="button">Clear history</button></div>
+      </header>
+      <section id="historyList" class="history-list" aria-live="polite"></section>
+      <div id="historyEmpty" class="history-empty" hidden>Your Klicqq activity will appear here.</div>
+    </main>
+  </div>
+  <script src="dialog.js"></script>
+  <script src="identity.js"></script>
+  <script type="module" src="history.js?v=0.1.42"></script>
+</body>
+</html>

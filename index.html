@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17142f">
+  <meta name="description" content="A playful creative home for editing videos, making graphics, and sharing ideas.">
+  <title>Klicqq | Your next creative detour</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/klicqq-icon-192.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+  <script defer src="pwa.js"></script>
+  <style>
+    :root{color-scheme:dark;--sun:#ffd54a;--blue:#8d96ff;--red:#ff6a55;--cream:#fff8ec;--ink:#f5f1ff;--lav:#c9bfff;--mint:#7ee8c5;--bg:#17142f;--panel:#221e43;--line:#3b3566;--dark:#17142f;--max:1180px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",Arial,sans-serif;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+    h1,h2,p{margin:0}
+    .page{width:min(var(--max),calc(100% - 40px));margin:0 auto}
+    .masthead{height:80px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:9px;font-size:22px;font-weight:800}
+    .brand-symbol{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--red);color:var(--dark);transform:rotate(-8deg)}
+    .edition{color:#aaa4cc;font-size:13px}
+    .nav{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:600}.nav a:hover{color:var(--sun)}
+    .nav .nav-cta{padding:9px 16px;border-radius:99px;background:var(--cream);color:var(--dark)}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:48px 0 80px}
+    .overline{color:var(--mint);font-weight:600}
+    h1{margin:16px 0 22px;font-size:clamp(58px,9vw,118px);font-weight:800;line-height:.9;letter-spacing:-.05em}
+    h1 span{display:block;color:var(--sun)}
+    .hero-copy p{max-width:420px;font-size:18px;color:#cdc8e8}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .button{padding:14px 24px;border:2px solid var(--red);border-radius:99px;background:var(--red);color:var(--dark);font-weight:800}
+    .button.outline{background:transparent;border-color:var(--line);color:var(--ink)}
+    .button:hover{transform:translateY(-2px)}
+    .hero-small{margin-top:22px;font-size:14px;color:#aaa4cc}
+    .collage{position:relative;height:540px;display:grid;place-items:center}
+    .collage-back{position:absolute;width:390px;max-width:100%;aspect-ratio:1;border-radius:50%;background:var(--panel)}
+    .screen,.shuffle-card{position:absolute;width:248px;aspect-ratio:9/16;border-radius:30px;transition:transform .45s cubic-bezier(.2,.75,.25,1)}
+    .screen{z-index:3;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border:7px solid var(--cream);background:linear-gradient(165deg,#ff8a5c,#c63f78 52%,#35246e);box-shadow:0 30px 60px #0007}
+    .screen-top,.screen-caption{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600}
+    .screen-caption{display:block;font-size:24px;line-height:1.1;font-weight:800}
+    .screen-caption span{display:block}.screen-caption span:last-child{margin-top:12px;height:5px;border-radius:9px;background:linear-gradient(90deg,#fff 62%,#fff5 62%);font-size:0}
+    .shuffle-card{z-index:1}.card-a{background:linear-gradient(160deg,var(--mint),#236b80);transform:translateX(-72px) rotate(-11deg) scale(.9)}
+    .card-b{background:linear-gradient(160deg,var(--sun),#e2643f);transform:translateX(72px) rotate(11deg) scale(.9)}
+    .collage:hover .card-a{transform:translateX(-132px) rotate(-17deg) scale(.9)}.collage:hover .card-b{transform:translateX(132px) rotate(17deg) scale(.9)}
+    .sticker{position:absolute;z-index:4;top:30px;right:4%;padding:9px 16px;border-radius:99px;background:var(--sun);color:var(--dark);font-weight:800;transform:rotate(8deg)}
+    .scribble{position:absolute;z-index:4;left:0;top:90px;padding:9px 16px;border-radius:12px;background:var(--cream);color:var(--dark);font-weight:800;transform:rotate(-6deg)}
+    .ribbon{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px max(20px,calc((100% - var(--max))/2));background:var(--sun);color:var(--dark);font-size:22px;transform:rotate(-1.2deg);overflow:hidden;white-space:nowrap}
+    .watch{padding:100px 0}
+    .watch-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px}
+    .watch-kicker{color:var(--mint);font-weight:600}
+    h2,.make-title{font-size:clamp(38px,5.5vw,66px);font-weight:800;line-height:.98;letter-spacing:-.04em}
+    .watch-intro{max-width:320px;color:#cdc8e8}.watch-intro a{color:var(--sun);text-decoration:underline}
+    .video-layout{display:grid;gap:18px}
+    .video-main{display:block;padding:22px;border-radius:24px;background:var(--panel)}
+    .video-main-label{display:block;margin-bottom:16px;font-size:19px;font-weight:600}
+    .timeline{position:relative;display:flex;align-items:center;gap:3px;height:92px}
+    .timeline i{flex:1;height:var(--h);border-radius:4px;background:#565087}
+    .timeline i.hot{background:var(--sun)}
+    .timeline:after{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--red);animation:play 9s linear infinite}
+    @keyframes play{to{left:100%}}
+    .video-list{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .video-item{display:block;transition:transform .2s}.video-item:hover{transform:translateY(-6px) rotate(-1deg)}
+    .video-image{position:relative;background:var(--panel);display:flex;align-items:end;aspect-ratio:9/16;padding:16px;border-radius:22px;overflow:hidden;background:linear-gradient(165deg,var(--c1),var(--c2));font-size:clamp(20px,2.4vw,30px);font-weight:800;line-height:1.02}
+    .video-image iframe,.screen iframe{border:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .video-image span{position:relative;text-shadow:0 2px 12px #0008}
+    .video-info a{color:var(--sun)}.video-info{display:flex;justify-content:space-between;gap:8px;padding:10px 4px;font-size:14px}.video-info em{font-style:normal;color:#aaa4cc}
+    .make{padding:20px 0 100px}.make-title span{color:var(--red)}
+    .make-links{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+    .make-link{display:flex;flex-direction:column;min-height:210px;padding:24px;border-radius:24px;background:var(--lav);color:var(--dark);transition:transform .2s}
+    .make-link:nth-child(2){background:var(--mint)}.make-link:nth-child(3){background:var(--red)}
+    .make-link:hover{transform:translateY(-6px)}
+    .make-link b{font-size:15px}.make-link strong{margin-top:auto;max-width:220px;font-size:28px;line-height:1.05}.make-link i{align-self:end;font-style:normal;font-size:24px}
+    footer{border-top:1px solid var(--line)}
+    .footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:30px 0;font-size:14px}
+    .footer-brand{font-weight:800}.footer-note{color:#aaa4cc}.footer-nav{display:flex;flex-wrap:wrap;gap:18px}
+    @media(max-width:850px){.hero{grid-template-columns:1fr}.video-list{grid-template-columns:repeat(2,1fr)}.make-links{grid-template-columns:1fr}.watch-head{display:block}.watch-intro{margin-top:14px}}
+    @media(max-width:560px){.edition,.nav a:not(.nav-cta){display:none}.collage{height:470px}.screen,.shuffle-card{width:210px}.collage:hover .card-a{transform:translateX(-82px) rotate(-14deg) scale(.9)}.collage:hover .card-b{transform:translateX(82px) rotate(14deg) scale(.9)}.ribbon{font-size:15px}.timeline{gap:2px}.video-list{gap:10px}}
+    .shuffle-card{overflow:hidden}.shuffle-card iframe{width:100%;height:100%;border:0}
+    .sound{position:absolute;inset:0;width:100%;display:flex;align-items:flex-end;justify-content:flex-end;padding:12px;border:0;background:transparent;cursor:pointer}
+    .sound span{padding:5px 10px;border-radius:99px;background:#000a;color:#fff;font:600 12px inherit;font-family:inherit}
+    .sound:focus-visible{outline:3px solid var(--sun);outline-offset:-6px}
+    .timeline i{animation:wave 1.1s ease-in-out infinite alternate}
+    .timeline i:nth-child(3n){animation-duration:.8s;animation-delay:-.5s}
+    .timeline i:nth-child(3n+1){animation-duration:1.3s;animation-delay:-.9s}
+    .timeline i:nth-child(4n){animation-delay:-.3s}
+    .timeline i:nth-child(5n){animation-duration:.95s;animation-delay:-.7s}
+    @keyframes wave{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+    @media(max-width:560px){
+      .page{width:calc(100% - 32px)}
+      .masthead{height:auto;flex-wrap:wrap;padding:14px 0}
+      .nav{order:3;width:100%;justify-content:space-between;gap:8px}
+      .nav a:not(.nav-cta){display:block;padding:10px 6px}
+      .hero{padding:24px 0 48px;gap:24px}
+      h1{font-size:clamp(58px,21vw,96px)}
+      .hero-actions .button{flex:1;text-align:center;white-space:nowrap}
+      .collage{height:calc(min(56vw,230px)*1.78 + 90px)}
+      .collage-back{width:92vw}
+      .screen,.shuffle-card{width:min(56vw,230px);border-radius:24px}
+      .collage .card-a,.collage:hover .card-a{transform:translateX(-32%) rotate(-10deg) scale(.88);animation:fan-a 4s ease-in-out infinite alternate}
+      .collage .card-b,.collage:hover .card-b{transform:translateX(32%) rotate(10deg) scale(.88);animation:fan-b 4s ease-in-out infinite alternate}
+      .sticker{top:8px;right:0}.scribble{left:0;top:40px;bottom:auto}
+      .ribbon{justify-content:space-around;gap:6px;padding:14px 8px;font-size:clamp(12px,3.8vw,16px)}
+      .watch{padding:64px 0}
+      .video-main{padding:16px}
+      .video-list{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 12px;scroll-padding:0 16px;scrollbar-width:none}
+      .video-item{flex:0 0 72%;scroll-snap-align:start}
+      .make{padding-bottom:64px}.make-link{min-height:160px}
+      .footer-nav a{padding:8px 0}
+    }
+    @keyframes fan-a{to{transform:translateX(-42%) rotate(-15deg) scale(.88)}}
+    @keyframes fan-b{to{transform:translateX(42%) rotate(15deg) scale(.88)}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*:not(i),*:after{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <header class="page masthead">
+    <a class="brand" href="index.html" aria-label="Klicqq home"><span class="brand-symbol">k</span>KLICQQ</a>
+    <span class="edition">The creative playground</span>
+    <nav class="nav" aria-label="Main navigation"><a href="#watch">Watch</a><a href="#make">Make</a><a href="social.html">Meet</a><a class="nav-cta" href="dashboard.html">Open workspace</a></nav>
+  </header>
+  <main>
+    <section class="page hero">
+      <div class="hero-copy">
+        <div class="overline">For ideas that won’t sit still</div>
+        <h1>Make it.<span>Clip it.</span>Share it.</h1>
+        <p>Turn long videos into short ones, build bold graphics, and find people who are making things too.</p>
+        <div class="hero-actions"><a class="button" href="clipper.html">Make a clip</a><a class="button outline" href="dashboard.html">Get into Klicqq</a></div>
+        <div class="hero-small">Your next side project starts somewhere.</div>
+      </div>
+      <div class="collage" aria-label="Preview of vertical clips made with Klicqq">
+        <div class="collage-back" aria-hidden="true"></div>
+        <div class="shuffle-card card-a"><iframe src="https://www.youtube-nocookie.com/embed/DTUK9VljnYs?enablejsapi=1&mute=1&controls=0&loop=1&playlist=DTUK9VljnYs&playsinline=1&rel=0" title="5 transition effects" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture"></iframe><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div><div class="shuffle-card card-b"><iframe src="https://www.youtube-nocookie.com/embed/8-6wwHSPyLE?enablejsapi=1&mute=1&controls=0&loop=1&playlist=8-6wwHSPyLE&playsinline=1&rel=0" title="Video transitions tutorial" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture"></iframe><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div>
+        <div class="screen"><iframe src="https://www.youtube-nocookie.com/embed/WUsk2TgJ4Pk?enablejsapi=1&mute=1&controls=0&loop=1&playlist=WUsk2TgJ4Pk&playsinline=1&rel=0" title="How I make smooth transitions" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture"></iframe><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div>
+        <div class="sticker" aria-hidden="true">9:16 ready</div><div class="scribble" aria-hidden="true">✂ cut here</div>
+      </div>
+    </section>
+    <div class="ribbon" aria-label="Creative tools"><strong>Design</strong><span>✳</span><strong>Video</strong><span>✳</span><strong>Clips</strong><span>✳</span><strong>People</strong><span>✳</span><strong>Good stuff</strong></div>
+    <section class="page watch" id="watch">
+      <div class="watch-head"><div><div class="watch-kicker">One long video, lots of moments</div><h2>Find the bit<br>worth replaying</h2></div><p class="watch-intro">Pick the best parts and frame them for phones. <a href="clipper.html">Try the clipper</a></p></div>
+      <div class="video-layout">
+        <a class="video-main" href="clipper.html">
+          <span class="video-main-label">Your timeline, with the highlights marked in yellow</span>
+          <span class="timeline" aria-hidden="true"><i style="--h:30%"></i><i style="--h:45%"></i><i style="--h:35%"></i><i class="hot" style="--h:80%"></i><i class="hot" style="--h:100%"></i><i class="hot" style="--h:70%"></i><i style="--h:40%"></i><i style="--h:25%"></i><i style="--h:50%"></i><i style="--h:35%"></i><i class="hot" style="--h:75%"></i><i class="hot" style="--h:92%"></i><i style="--h:45%"></i><i style="--h:30%"></i><i style="--h:55%"></i><i class="hot" style="--h:85%"></i><i class="hot" style="--h:65%"></i><i style="--h:35%"></i><i style="--h:20%"></i></span>
+        </a>
+        <div class="video-list">
+          <div class="video-item"><div class="video-image"><iframe src="https://www.youtube-nocookie.com/embed/28ZibdpfJxE?enablejsapi=1&mute=1&controls=0&loop=1&playlist=28ZibdpfJxE&playsinline=1&rel=0" title="Transition shooting tutorial" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture"></iframe><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div><div class="video-info"><strong>Shooting</strong><a href="https://www.youtube.com/shorts/28ZibdpfJxE" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div></div>
+          <div class="video-item"><div class="video-image"><iframe src="https://www.youtube-nocookie.com/embed/B2fj9lNx1_k?enablejsapi=1&mute=1&controls=0&loop=1&playlist=B2fj9lNx1_k&playsinline=1&rel=0" title="Smooth transitions for beginners" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture"></iframe><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div><div class="video-info"><strong>Editing</strong><a href="https://www.youtube.com/shorts/B2fj9lNx1_k" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div></div>
+          <div class="video-item"><div class="video-image"><iframe src="https://www.youtube-nocookie.com/embed/-Mt1_4bdu2I?enablejsapi=1&mute=1&controls=0&loop=1&playlist=-Mt1_4bdu2I&playsinline=1&rel=0" title="3 creative transitions" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture"></iframe><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div><div class="video-info"><strong>Ideas</strong><a href="https://www.youtube.com/shorts/-Mt1_4bdu2I" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div></div>
+          <div class="video-item"><div class="video-image"><iframe src="https://www.youtube-nocookie.com/embed/bcmPnGCh6p4?enablejsapi=1&mute=1&controls=0&loop=1&playlist=bcmPnGCh6p4&playsinline=1&rel=0" title="The Shorts Align tool" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture"></iframe><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div><div class="video-info"><strong>Tools</strong><a href="https://www.youtube.com/shorts/bcmPnGCh6p4" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="page make" id="make">
+      <div class="make-title">Enough watching.<br><span>Your move.</span></div>
+      <div class="make-links">
+        <a class="make-link" href="editor.html?blank=1"><b>Design</b><strong>Start on a blank canvas</strong><i>↗</i></a>
+        <a class="make-link" href="video.html"><b>Video</b><strong>Open the video studio</strong><i>↗</i></a>
+        <a class="make-link" href="clipper.html"><b>Clips</b><strong>Find the best moment</strong><i>↗</i></a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="page footer-inner"><a class="footer-brand" href="index.html">KLICQQ</a><span class="footer-note">A creative playground for making and sharing</span><nav class="footer-nav" aria-label="Footer"><a href="dashboard.html">Workspace</a><a href="social.html">Meet creators</a><a href="profile.html">Account</a></nav></div></footer>
+<script>
+  (() => {
+    const players = [...document.querySelectorAll('.sound')].map(button => ({
+      button, frame: button.previousElementSibling, visible: false, ready: false, sound: false
+    }));
+    const send = (p, func) => p.frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*');
+    const update = p => {
+      if (!p.visible || document.hidden) p.sound = false;
+      p.button.setAttribute('aria-pressed', p.sound);
+      p.button.firstElementChild.textContent = p.sound ? '🔊 Sound on' : '🔇 Sound off';
+      if (!p.ready) return;
+      send(p, p.sound ? 'unMute' : 'mute');
+      send(p, p.visible && !document.hidden ? 'playVideo' : 'pauseVideo');
+    };
+    addEventListener('message', e => {
+      const p = players.find(p => p.frame.contentWindow === e.source);
+      if (p && !p.ready) { p.ready = true; update(p); }
+    });
+    // Ask each player to report in until it answers.
+    const timer = setInterval(() => {
+      const waiting = players.filter(p => !p.ready);
+      if (!waiting.length) return clearInterval(timer);
+      waiting.forEach(p => p.frame.contentWindow.postMessage('{"event":"listening"}', '*'));
+    }, 500);
+    const watcher = new IntersectionObserver(entries => entries.forEach(entry => {
+      const p = players.find(p => p.frame === entry.target);
+      p.visible = entry.intersectionRatio >= 0.5;
+      update(p);
+    }), { threshold: [0, 0.5] });
+    players.forEach(p => {
+      watcher.observe(p.frame);
+      p.button.addEventListener('click', () => {
+        const on = !p.sound;
+        players.forEach(other => { other.sound = other === p && on; update(other); });
+      });
+    });
+    document.addEventListener('visibilitychange', () => players.forEach(update));
+  })();
+  </script>
+</body>
+</html>

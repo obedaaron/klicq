@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Klicqq — One Klicqq solves everything",
+  "short_name": "Klicqq",
+  "description": "Create, edit video, and meet creators in one creative workspace.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f6f1",
+  "theme_color": "#d9fa68",
+  "icons": [
+    {
+      "src": "/assets/klicqq-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/klicqq-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

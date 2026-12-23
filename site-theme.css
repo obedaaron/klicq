@@ -1,0 +1,52 @@
+/* Search fields use Klicqq's lime and dark green palette throughout the site. */
+input[type="search"],
+input[placeholder*="Search"],
+input[id*="Search"] {
+  border-color: #dce8b8 !important;
+  background-color: #fff !important;
+  color: #20211e !important;
+  accent-color: #a8d83f;
+}
+
+input[type="search"]:focus,
+input[placeholder*="Search"]:focus,
+input[id*="Search"]:focus {
+  border-color: #a8d83f !important;
+  box-shadow: 0 0 0 3px #d9fa6844 !important;
+  outline: none;
+}
+
+.panel-search {
+  border-color: #dce8b8 !important;
+  color: #607c22 !important;
+}
+
+.panel-search:focus-within {
+  border-color: #a8d83f !important;
+  box-shadow: 0 0 0 3px #d9fa6844;
+}
+
+.icon-button{width:40px;height:40px;min-width:40px;padding:0;display:inline-grid;place-items:center;color:#74796e}.icon-button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.icon-button:hover{color:#9a3b2e;background:#fff2ef;border-color:#e8c5bc}
+
+
+/* Shared Klicqq control finish: clear hover, focus, and pressed states. */
+button,.btn,.primary,.top-action,.page-arrow,.icon-close,.xbtn{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease}button:not(:disabled):hover,.btn:hover,.primary:hover,.top-action:hover,.page-arrow:hover,.icon-close:hover,.xbtn:hover{box-shadow:0 5px 14px #20211e14;transform:translateY(-1px)}button:not(:disabled):active,.btn:active,.primary:active,.top-action:active,.page-arrow:active,.icon-close:active,.xbtn:active{transform:translateY(0) scale(.98);box-shadow:none}button:focus-visible,.btn:focus-visible,.primary:focus-visible,.top-action:focus-visible,.page-arrow:focus-visible,.icon-close:focus-visible,.xbtn:focus-visible{outline:3px solid #c8eb58;outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.52}.page-arrow{width:40px;height:40px;min-width:40px;border:1px solid #e4e8d9;border-radius:12px;background:linear-gradient(180deg,#fff,#f8faF3);color:#30352b;font-size:19px;font-weight:650;box-shadow:0 2px 5px #20211e08}.page-arrow:hover{background:#eff8d2!important;border-color:#b9d76a!important;color:#465d14}.btn,.primary,.top-action,.icon-close,.xbtn{border-radius:10px}.btn:hover{border-color:#c4d993!important;background:#f5f9e9!important}.btn.lime:hover,.primary:hover{filter:brightness(.97)}.btn.dark:hover{background:#34382e!important;color:#fff}
+
+/* Button-like links stay visually button-like in every state. */
+a.btn,a.primary,a.guest-signin,a.top-action,a.page-arrow,a.profile-avatar-link,a.back{ text-decoration:none!important }
+a.btn:visited,a.guest-signin:visited,a.top-action:visited,a.page-arrow:visited,a.profile-avatar-link:visited,a.back:visited{ text-decoration:none!important }
+
+/* Keep uploaded profile photos neatly cropped inside every avatar frame. */
+[data-profile-avatar],.avatar,.profile-avatar-link{position:relative;overflow:hidden;isolation:isolate;contain:paint}
+[data-profile-avatar]>img,.avatar>img,.profile-avatar-link>img{position:absolute!important;inset:0;display:block!important;width:100%!important;height:100%!important;min-width:0;max-width:100%!important;max-height:100%!important;object-fit:cover;object-position:center;border-radius:inherit;vertical-align:top}
+
+/* Slim, consistent editor sliders */
+input[type="range"],.range-control{height:4px;accent-color:#b9d83f}input[type="range"]::-webkit-slider-thumb,.range-control::-webkit-slider-thumb{width:12px;height:12px}input[type="range"]::-moz-range-thumb,.range-control::-moz-range-thumb{width:12px;height:12px}
+
+/* Slim, polished controls with a generous hit area. */
+input[type="range"],.range-control{height:22px!important;min-height:22px;accent-color:#a8c955;cursor:pointer}
+input[type="range"]::-webkit-slider-runnable-track,.range-control::-webkit-slider-runnable-track,.range::-webkit-slider-runnable-track{height:3px!important;border-radius:999px}
+input[type="range"]::-webkit-slider-thumb,.range-control::-webkit-slider-thumb,.range::-webkit-slider-thumb{width:12px!important;height:12px!important;margin-top:-4.5px!important;border-width:2px!important}
+input[type="range"]::-moz-range-track,.range-control::-moz-range-track,.range::-moz-range-track{height:3px!important;border-radius:999px}
+input[type="range"]::-moz-range-thumb,.range-control::-moz-range-thumb,.range::-moz-range-thumb{width:10px!important;height:10px!important;border-width:2px!important}
+input[type="range"].editor-range{height:22px!important;min-height:22px}
