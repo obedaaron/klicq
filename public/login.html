@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d9fa68">
+  <title>Sign in | Klicqq</title>
+  <script defer src="/js/pwa.js"></script>
+  <script type="module" src="/js/auth.js"></script>
+  <style>
+    :root{--ink:#171816;--muted:#6f7169;--line:#e2e4dc;--sun:#d9fa68;--violet:#7764ed}
+    *{box-sizing:border-box}[hidden]{display:none!important}
+    body{margin:0;background:#f7f7f4;color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+    a{color:inherit}h1,h2,h3,p{margin:0}
+    .auth-header{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px 28px}
+    .auth-brand{font-size:22px;font-weight:800;text-decoration:none;color:#fff}
+    .auth-nav-link{font-weight:600;text-decoration:none}
+    .auth-layout{display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh}
+    .auth-intro{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;margin:12px;padding:48px;border-radius:24px;overflow:hidden;background:#0e0f0d;color:#fff;isolation:isolate}
+    .auth-intro video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+    .auth-intro:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0e0f0d80,#0e0f0d33 45%,#0e0f0df2)}
+    .auth-intro h1{max-width:480px;font-size:clamp(34px,4.4vw,58px);line-height:1.04;letter-spacing:-.03em}
+    .auth-intro p{max-width:420px;color:#e4e6dc}
+    .auth-form-card{align-self:center;justify-self:center;width:min(400px,100%);padding:88px 20px 40px;animation:rise .5s ease-out both}
+    @keyframes rise{from{opacity:0;transform:translateY(16px)}}
+    h2{font-size:34px;letter-spacing:-.02em;margin-bottom:22px}
+    form{display:grid;gap:14px}
+    label{display:grid;gap:6px;font-size:14px;font-weight:600}
+    input:not([type=checkbox]){width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;transition:border-color .2s,box-shadow .2s}
+    input:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 4px var(--sun)}
+    .remember{display:flex;align-items:center;gap:9px;font-weight:400;color:var(--muted)}.remember input{accent-color:var(--ink);width:16px;height:16px}
+    form button,.auth-google{display:block;width:100%;padding:13px;border:1px solid var(--ink);border-radius:10px;font:600 15px inherit;font-family:inherit;text-align:center;text-decoration:none;cursor:pointer;background:linear-gradient(90deg,#fff 50%,var(--ink) 50%) 100% 0/201% 100% no-repeat;color:#fff;transition:background-position .35s,color .35s}
+    form button:hover,form button:focus-visible{background-position:0 0;color:var(--ink)}
+    .auth-google{border-color:var(--line);color:var(--ink);background-image:linear-gradient(90deg,var(--sun) 50%,#fff 50%)}
+    .auth-google:hover,.auth-google:focus-visible{background-position:0 0;border-color:var(--sun)}
+    .auth-or{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--muted);font-size:13px}.auth-or:before,.auth-or:after{content:"";flex:1;height:1px;background:var(--line)}
+    .auth-forgot{display:block;margin:14px 0 0 auto;padding:0;border:0;background:none;color:var(--violet);font:inherit;font-size:14px;cursor:pointer}
+    .auth-reset{display:grid;gap:12px;margin-top:20px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#fff}
+    .auth-error{min-height:1em;margin-top:8px;color:#b3261e;font-size:14px}
+    .auth-switch,.auth-back{margin-top:20px;text-align:center;font-size:14px;color:var(--muted)}.auth-back{margin-top:8px}
+    @media(max-width:820px){.auth-layout{grid-template-columns:1fr}.auth-intro{min-height:300px;margin:8px;padding:80px 22px 24px}.auth-intro h1{font-size:32px}.auth-form-card{padding:28px 20px 40px}.auth-header .auth-nav-link{color:#fff}}
+  </style>
+</head>
+<body>
+  <header class="auth-header"><a class="auth-brand" href="/">Klicqq</a><a class="auth-nav-link" href="/signup.html">Create account</a></header>
+  <main class="auth-layout">
+    <section class="auth-intro">
+      <video src="/assets/videos/3.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <h1>Pick up where you left off.</h1>
+      <p>Sign in to your Klicqq account to continue working on your projects.</p>
+    </section>
+    <section class="auth-form-card" aria-labelledby="formTitle">
+      <h2 id="formTitle">Sign in</h2>
+      <a class="auth-google" id="googleLogin" href="/auth/google">Continue with Google</a>
+      <div class="auth-or">or use your email</div>
+      <form id="loginForm" autocomplete="on">
+        <label>Email<input name="email" type="email" autocomplete="username" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <label class="remember"><input id="rememberEmail" type="checkbox"> Remember my email on this device</label>
+        <button type="submit">Sign in</button>
+      </form>
+      <p class="auth-error" id="authError" role="status" aria-live="polite"></p>
+      <button class="auth-forgot" id="forgotPassword" type="button">Forgot password?</button>
+      <section id="resetPanel" class="auth-reset" hidden aria-label="Reset your password">
+        <h3>Reset your password</h3>
+        <p>We will email a short lived verification code to your account address.</p>
+        <form id="resetRequestForm"><label>Account email<input name="email" type="email" autocomplete="email" required></label><button type="submit">Send verification code</button></form>
+        <form id="resetVerifyForm" hidden><label>Verification code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label><button type="submit">Verify code</button></form>
+        <form id="resetCompleteForm" hidden><label>New password<input name="password" type="password" minlength="8" autocomplete="new-password" required></label><label>Confirm password<input name="confirm" type="password" minlength="8" autocomplete="new-password" required></label><button type="submit">Change password</button></form>
+        <p class="auth-error" id="resetError" role="status" aria-live="polite"></p>
+        <button class="auth-forgot" id="cancelReset" type="button">Back to sign in</button>
+      </section>
+      <p class="auth-switch">New to Klicqq? <a href="/signup.html">Create an account</a></p>
+      <p class="auth-back"><a href="/">Back to Klicqq</a></p>
+    </section>
+  </main>
+</body>
+</html>

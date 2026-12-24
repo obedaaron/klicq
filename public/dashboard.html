@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17142f">
   <title>Klicqq — Your creative workspace</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="assets/klicqq-icon-192.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/assets/klicqq-icon-192.png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="site-theme.css">
-  <link rel="stylesheet" href="professional.css?v=0.1.42">
-  <script defer src="pwa.js"></script>
+  <link rel="stylesheet" href="/css/site-theme.css">
+  <link rel="stylesheet" href="/css/professional.css?v=0.1.42">
+  <script defer src="/js/pwa.js"></script>
   <style>
     :root{color-scheme:dark;--ink:#f5f1ff;--muted:#aaa4cc;--line:#3b3566;--paper:#221e43;--lime:#ffd54a;--violet:#8d96ff;--bg:#17142f;--coral:#ff6a55;--mint:#7ee8c5}
     *{box-sizing:border-box}
@@ -127,7 +127,7 @@
           <button id="navTrash" class="nav-trash"><i class="fa-solid fa-trash-can"></i> Trash</button>
         </div>
       </nav>
-      <a class="signin" href="profile.html"><i class="fa-regular fa-circle-user"></i> Sign in</a>
+      <a class="signin" href="/login.html"><i class="fa-regular fa-circle-user"></i> Sign in</a>
     </aside>
     <main>
       <div class="top"><button class="avatar" id="profileButton" data-profile-avatar aria-label="Open your profile" title="Your profile">M</button></div>
@@ -150,6 +150,6 @@
   <div id="quickStartDialog" class="quick-start-dialog" role="dialog" aria-modal="true" aria-labelledby="quickStartTitle" aria-hidden="true"><section class="quick-start-card"><header class="quick-start-heading"><div><p class="eyebrow">KLICQQ WORKSPACE</p><h2 id="quickStartTitle">What would you like to do?</h2><p>Choose a place to start. You can come back here any time.</p></div><button class="btn icon-close" id="closeQuickStart" type="button" aria-label="Close quick start"><i class="fa-solid fa-xmark"></i></button></header><div class="quick-start-options"><button class="quick-start-choice" id="quickStartDesign" type="button"><span class="quick-start-icon"><i class="fa-solid fa-pen-ruler"></i></span><span><strong>Create a design</strong><small>Make a thumbnail, post, flyer, or presentation.</small></span><b aria-hidden="true">→</b></button><button class="quick-start-choice" id="quickStartVideo" type="button"><span class="quick-start-icon"><i class="fa-solid fa-film"></i></span><span><strong>Create a video clip</strong><small>Edit clips, add sound, and prepare a video.</small></span><b aria-hidden="true">→</b></button><button class="quick-start-choice" id="quickStartCreators" type="button"><span class="quick-start-icon"><i class="fa-solid fa-user-group"></i></span><span><strong>Meet new creators</strong><small>Discover creative people and their work.</small></span><b aria-hidden="true">→</b></button></div></section></div>
   <div id="templateDialog" style="display:none;position:fixed;inset:0;background:#0b0920cc;z-index:50;align-items:center;justify-content:center;padding:20px"><section class="panel" style="width:min(920px,100%)"><div class="row-head"><div><p class="eyebrow">MAKE SOMETHING NEW</p><h2>Choose a design type</h2></div><button class="btn icon-close" id="closeTemplates" aria-label="Close design types"><i class="fa-solid fa-xmark"></i></button></div><div id="templateGrid" class="cards"></div></section></div>
   <div id="brandDialog" style="display:none;position:fixed;inset:0;background:#0b0920cc;z-index:50;align-items:center;justify-content:center;padding:20px"><section class="panel" style="width:min(430px,100%)"><div class="row-head"><h2>Your brand kit</h2><button class="btn icon-close" id="closeBrand" aria-label="Close brand kit"><i class="fa-solid fa-xmark"></i></button></div><label>Brand name<input id="brandName" class="field"></label><label>Primary color<input id="brandPrimary" type="color" value="#7764ed"></label><label>Secondary color<input id="brandSecondary" type="color" value="#d9fa68"></label><label>Brand typeface<select id="brandFont"><option>Arial</option><option>Georgia</option><option>Impact</option><option>Trebuchet MS</option><option>Courier New</option></select></label><button id="saveBrand" class="create">Save brand kit</button></section></div>
-  <script src="dialog.js"></script><script src="identity.js"></script><script type="module" src="dashboard.js"></script>
+  <script src="/js/dialog.js"></script><script src="/js/identity.js"></script><script type="module" src="/js/dashboard.js"></script>
 </body>
 </html>

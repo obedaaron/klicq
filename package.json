@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node --env-file-if-exists=.env dev-server.mjs",
-    "start": "node --env-file-if-exists=.env dev-server.mjs",
+    "dev": "node --env-file-if-exists=.env server/dev-server.mjs",
+    "start": "node --env-file-if-exists=.env server/dev-server.mjs",
     "db:check": "node --env-file-if-exists=.env scripts/db-check.mjs"
   },
   "engines": {

@@ -107,7 +107,7 @@ export async function createKlicqqBackend() {
     },
     async exec(query) { await pool.query(query); },
   };
-  const schema = await readFile(new URL('./db/schema.sql', import.meta.url), 'utf8');
+  const schema = await readFile(new URL('../db/schema.sql', import.meta.url), 'utf8');
   await db.exec(schema);
   const limiter = new Map();
   const secureCookies = process.env.KLICQQ_COOKIE_SECURE === 'true';

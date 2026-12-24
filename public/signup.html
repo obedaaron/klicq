@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d9fa68">
+  <title>Create account | Klicqq</title>
+  <link rel="stylesheet" href="/css/site-theme.css">
+  <link rel="stylesheet" href="/css/professional.css">
+  <link rel="stylesheet" href="/css/auth.css">
+  <script defer src="/js/pwa.js"></script>
+  <script type="module" src="/js/auth.js"></script>
+</head>
+<body>
+  <header class="auth-header"><a class="auth-brand" href="/">Klicqq</a><a class="auth-nav-link" href="/login.html">Sign in</a></header>
+  <main class="auth-layout">
+    <section class="auth-intro"><p class="auth-kicker">KLICQQ CREATIVE WORKSPACE</p><h1>Make something worth sharing.</h1><p>Create an account to keep your projects and profile together.</p></section>
+    <section class="auth-form-card" aria-labelledby="formTitle"><p class="auth-kicker">GET STARTED</p><h2 id="formTitle">Create your account</h2>
+      <form id="signupForm" autocomplete="on">
+        <label>Nickname<input name="username" maxlength="30" autocomplete="nickname" placeholder="Your public username" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Password<input name="password" type="password" minlength="8" autocomplete="new-password" required><small>Use at least 8 characters.</small></label>
+        <button type="submit">Create account</button>
+      </form>
+      <p class="auth-error" id="authError" role="status" aria-live="polite"></p>
+      <p class="auth-switch">Already have an account? <a href="/login.html">Sign in</a></p>
+      <p class="auth-back"><a href="/">Back to Klicqq</a></p>
+    </section>
+  </main>
+</body>
+</html>

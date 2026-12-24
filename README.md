@@ -39,3 +39,13 @@ The development server listens on `127.0.0.1` by default and stores accounts and
 
 Profile dashboards include posts, shared work, stories, reposts, favorites, bookmarks, liked posts, commented posts, following, and followers. Activity lists resolve posts shared through reposts back to their source.
 
+
+## Project layout
+
+- public/ contains the landing page, app pages, browser scripts, styles, media, and manifests.
+- server/ contains the Node API and local development server.
+- db/ contains the Neon Postgres schema.
+- scripts/ contains database utilities.
+- docs/ contains product and deployment notes.
+
+Sign-in and account creation are separate at /login and /signup (also available as /login.html and /signup.html).

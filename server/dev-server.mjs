@@ -1,13 +1,15 @@
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { createReadStream } from 'node:fs';
+import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createKlicqqBackend } from './backend.mjs';
 
-const root = path.dirname(fileURLToPath(import.meta.url));
+const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.join(projectRoot, 'public');
 const port = Number(process.env.PORT || 4177);
 const host = process.env.HOST || '127.0.0.1';
-const handleApi = await createKlicqqBackend(root);
+const handleApi = await createKlicqqBackend(projectRoot);
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -20,6 +22,10 @@ const types = {
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
   '.ico': 'image/x-icon',
+  '.mp4': 'video/mp4',
+  '.m4v': 'video/mp4',
+  '.webm': 'video/webm',
+  '.mov': 'video/quicktime',
 };
 
 const securityHeaders = {
@@ -55,7 +61,9 @@ createServer(async (request, response) => {
     return;
   }
 
-  const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+  const routeAliases = { '/login': '/login.html', '/signup': '/signup.html' };
+  const routedPath = routeAliases[pathname] || pathname;
+  const relative = routedPath === '/' ? 'index.html' : routedPath.replace(/^\/+/, '');
   const target = path.resolve(root, relative);
   if (target !== root && !target.startsWith(root + path.sep)) {
     response.writeHead(403).end('Forbidden');
@@ -63,13 +71,56 @@ createServer(async (request, response) => {
   }
 
   try {
-    const body = await readFile(target);
-    response.writeHead(200, {
-      'Content-Type': types[path.extname(target).toLowerCase()] || 'application/octet-stream',
+    const details = await stat(target);
+    const contentType = types[path.extname(target).toLowerCase()] || 'application/octet-stream';
+    const range = request.headers.range;
+    let start = 0;
+    let end = details.size - 1;
+    let status = 200;
+    const headers = {
+      'Content-Type': contentType,
+      'Content-Length': details.size,
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
-    });
-    response.end(request.method === 'HEAD' ? undefined : body);
+    };
+
+    if (range && contentType.startsWith('video/')) {
+      const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+      if (!match || (!match[1] && !match[2])) {
+        response.writeHead(416, { 'Content-Range': `bytes */${details.size}` }).end();
+        return;
+      }
+      if (!match[1]) {
+        const suffixLength = Number(match[2]);
+        if (!Number.isSafeInteger(suffixLength) || suffixLength <= 0) {
+          response.writeHead(416, { 'Content-Range': `bytes */${details.size}` }).end();
+          return;
+        }
+        start = Math.max(details.size - suffixLength, 0);
+      } else {
+        start = Number(match[1]);
+        end = match[2] ? Number(match[2]) : details.size - 1;
+      }
+      if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start >= details.size || start > end) {
+        response.writeHead(416, { 'Content-Range': `bytes */${details.size}` }).end();
+        return;
+      }
+      end = Math.min(end, details.size - 1);
+      status = 206;
+      headers['Accept-Ranges'] = 'bytes';
+      headers['Content-Range'] = `bytes ${start}-${end}/${details.size}`;
+      headers['Content-Length'] = end - start + 1;
+    } else if (contentType.startsWith('video/')) {
+      headers['Accept-Ranges'] = 'bytes';
+    }
+
+    response.writeHead(status, headers);
+    if (request.method === 'HEAD') response.end();
+    else if (contentType.startsWith('video/')) {
+      const stream = createReadStream(target, { start: range ? start : undefined, end: range ? end : undefined });
+      stream.on('error', error => response.destroy(error));
+      stream.pipe(response);
+    } else response.end(await readFile(target));
   } catch (error) {
     response.writeHead(error.code === 'ENOENT' ? 404 : 500).end(error.code === 'ENOENT' ? 'Not found' : 'Server error');
   }
