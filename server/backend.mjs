@@ -110,6 +110,7 @@ export async function createKlicqqBackend() {
   const schema = await readFile(new URL('../db/schema.sql', import.meta.url), 'utf8');
   await db.exec(schema);
   const limiter = new Map();
+  const usernameCheckLimiter = new Map();
   const secureCookies = process.env.KLICQQ_COOKIE_SECURE === 'true';
 
   function limitAuth(request) {
@@ -189,6 +190,24 @@ export async function createKlicqqBackend() {
         return true;
       }
 
+      if (url.pathname === '/api/auth/username-availability' && method === 'GET') {
+        const ip = request.socket.remoteAddress || 'local';
+        const now = Date.now();
+        const entry = usernameCheckLimiter.get(ip);
+        if (!entry || now - entry.startedAt > 15 * 60_000) usernameCheckLimiter.set(ip, { startedAt: now, count: 1 });
+        else if (++entry.count > 60) throw Object.assign(new Error('Too many username checks. Wait a little and try again.'), { status: 429 });
+        const username = String(url.searchParams.get('username') || '').trim().replace(/\s+/g, ' ');
+        if (username.length < 2 || username.length > 30) {
+          sendJson(response, 200, { valid: false, available: false, message: 'Use 2 to 30 characters.' });
+          return true;
+        }
+        const existing = await db.prepare('SELECT id FROM users WHERE lower(username) = lower(?)').get(username);
+        sendJson(response, 200, existing
+          ? { valid: true, available: false, message: 'That username is already taken.' }
+          : { valid: true, available: true, message: 'Username is available.' });
+        return true;
+      }
+
       if (url.pathname === '/api/auth/signup' && method === 'POST') {
         limitAuth(request);
         const input = await readJson(request);
@@ -196,19 +215,35 @@ export async function createKlicqqBackend() {
         const email = String(input.email || '').trim().toLowerCase();
         const password = String(input.password || '');
         if (username.length < 2 || username.length > 30) throw Object.assign(new Error('Nickname must be between 2 and 30 characters.'), { status: 400 });
+        const existingUsername = await db.prepare('SELECT id FROM users WHERE lower(username) = lower(?)').get(username);
+        if (existingUsername) throw Object.assign(new Error('That username is already taken. Try another one.'), { status: 409 });
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) throw Object.assign(new Error('Enter a valid email address.'), { status: 400 });
         if (password.length < 8 || password.length > 200) throw Object.assign(new Error('Password must be between 8 and 200 characters.'), { status: 400 });
         const salt = randomBytes(16);
         const hash = await pbkdf2(password, salt, PASSWORD_ITERATIONS, 32, 'sha256');
-        let result;
+        const client = await pool.connect();
+        let userId;
         try {
-          result = await db.prepare('INSERT INTO users(email, username, username_changed_at, password_salt, password_hash, created_at) VALUES (?, ?, ?, ?, ?, ?) RETURNING id')
-            .run(email, username, Date.now(), salt.toString('base64'), hash.toString('base64'), Date.now());
+          await client.query('BEGIN');
+          await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [username.toLocaleLowerCase('en-US')]);
+          const duplicateUsername = await client.query('SELECT id FROM users WHERE lower(username) = lower($1) LIMIT 1', [username]);
+          if (duplicateUsername.rowCount) throw Object.assign(new Error('That username is already taken. Try another one.'), { status: 409 });
+          const result = await client.query('INSERT INTO users(email, username, username_changed_at, password_salt, password_hash, created_at) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id', [email, username, Date.now(), salt.toString('base64'), hash.toString('base64'), Date.now()]);
+          userId = Number(result.rows[0].id);
+          await client.query('COMMIT');
         } catch (error) {
-          if (error.code === '23505' || String(error.message).toLowerCase().includes('unique')) throw Object.assign(new Error('An account with this email already exists. Sign in instead.'), { status: 409 });
+          await client.query('ROLLBACK').catch(() => {});
+          if (error.status) throw error;
+          if (error.code === '23505' || String(error.message).toLowerCase().includes('unique')) {
+            const duplicateUsername = await db.prepare('SELECT id FROM users WHERE lower(username) = lower(?)').get(username);
+            if (duplicateUsername) throw Object.assign(new Error('That username was just taken. Try another one.'), { status: 409 });
+            throw Object.assign(new Error('An account with this email already exists. Sign in instead.'), { status: 409 });
+          }
           throw error;
+        } finally {
+          client.release();
         }
-        const user = await db.prepare('SELECT id, email, username, created_at FROM users WHERE id = ?').get(Number(result.lastInsertRowid));
+        const user = await db.prepare('SELECT id, email, username, created_at FROM users WHERE id = ?').get(userId);
         const session = await createSession(user.id);
         sendJson(response, 201, { user: publicUser(user) }, { 'Set-Cookie': cookieHeader(session.token, SESSION_DAYS * 24 * 60 * 60, secureCookies) });
         return true;

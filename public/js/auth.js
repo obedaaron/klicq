@@ -4,12 +4,14 @@ const form = document.querySelector('#loginForm, #signupForm');
 const errorMessage = document.querySelector('#authError');
 const rememberedEmailKey = 'klicqq-remembered-email';
 
-async function request(url, body) {
+async function request(url, body, method = 'POST') {
+  const options = { method, credentials: 'same-origin' };
+  if (body !== undefined) {
+    options.headers = { 'Content-Type': 'application/json' };
+    options.body = JSON.stringify(body);
+  }
   const response = await fetch(url, {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
+    ...options,
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
@@ -22,10 +24,12 @@ async function request(url, body) {
 
 function finishSignIn(user) {
   localStorage.setItem('klicqq-current-user', JSON.stringify({ email: user.email, username: user.username }));
-  let next = '/';
+  let next = '/dashboard.html';
   try {
     const saved = sessionStorage.getItem('klicqq-auth-return');
-    if (saved?.startsWith('/') && !saved.startsWith('//')) next = saved;
+    if (saved?.startsWith('/') && !saved.startsWith('//')) {
+      next = saved === '/' || saved === '/index.html' ? '/dashboard.html' : saved;
+    }
     sessionStorage.removeItem('klicqq-auth-return');
     sessionStorage.removeItem('klicqq-auth-action');
   } catch {}
@@ -39,6 +43,66 @@ if (form?.id === 'loginForm') {
     document.querySelector('#rememberEmail').checked = true;
   }
 }
+
+const usernameField = form?.id === 'signupForm' ? form.elements.username : null;
+const usernameStatus = document.querySelector('#usernameStatus');
+const signupPassword = form?.id === 'signupForm' ? form.elements.password : null;
+const passwordMinRule = document.querySelector('[data-rule="min"]');
+const passwordMaxRule = document.querySelector('[data-rule="max"]');
+let usernameTimer;
+let usernameRequestId = 0;
+let usernameAvailable = null;
+
+async function checkUsername() {
+  if (!usernameField) return true;
+  const username = usernameField.value.trim().replace(/\s+/g, ' ');
+  const requestId = ++usernameRequestId;
+  if (username.length < 2 || username.length > 30) {
+    usernameAvailable = false;
+    usernameStatus.textContent = 'Use 2 to 30 characters.';
+    usernameStatus.dataset.state = 'error';
+    return false;
+  }
+  usernameStatus.textContent = 'Checking username…';
+  usernameStatus.dataset.state = 'checking';
+  try {
+    const result = await request(`/api/auth/username-availability?username=${encodeURIComponent(username)}`, undefined, 'GET');
+    if (requestId !== usernameRequestId) return false;
+    usernameAvailable = result.available === true;
+    usernameStatus.textContent = result.message;
+    usernameStatus.dataset.state = usernameAvailable ? 'available' : 'taken';
+    return usernameAvailable;
+  } catch (error) {
+    if (requestId !== usernameRequestId) return false;
+    usernameAvailable = null;
+    usernameStatus.textContent = error.status === 404
+      ? 'Username checks are not available on this server yet. Restart or redeploy the latest Klicqq backend.'
+      : error.status
+        ? error.message
+        : 'Could not reach the Klicqq backend. Check that it is running and try again.';
+    usernameStatus.dataset.state = 'error';
+    return true;
+  }
+}
+
+usernameField?.addEventListener('input', () => {
+  clearTimeout(usernameTimer);
+  usernameAvailable = null;
+  const username = usernameField.value.trim().replace(/\s+/g, ' ');
+  if (username.length < 2 || username.length > 30) {
+    usernameStatus.textContent = 'Use 2 to 30 characters.';
+    usernameStatus.dataset.state = 'error';
+    return;
+  }
+  usernameStatus.textContent = 'Checking username…';
+  usernameStatus.dataset.state = 'checking';
+  usernameTimer = setTimeout(checkUsername, 450);
+});
+
+signupPassword?.addEventListener('input', () => {
+  passwordMinRule.dataset.valid = String(signupPassword.value.length >= 8);
+  passwordMaxRule.dataset.valid = String(signupPassword.value.length <= 200);
+});
 
 if (new URLSearchParams(location.search).has('required')) {
   const context = document.createElement('p');
@@ -117,7 +181,9 @@ form?.addEventListener('submit', async event => {
   try {
     if (form.id === 'signupForm') {
       const username = String(values.get('username') || '').trim().replace(/\s+/g, ' ');
-      if (!username || password.length < 8) throw new Error('Choose a nickname and use a password with at least 8 characters.');
+      if (!username || password.length < 8 || password.length > 200) throw new Error('Choose a nickname and use a password between 8 and 200 characters.');
+      clearTimeout(usernameTimer);
+      if (!(await checkUsername())) throw new Error(usernameStatus.textContent || 'Choose an available username.');
       const result = await request('/api/auth/signup', { username, email, password });
       localStorage.setItem('klicqq-current-user', JSON.stringify({ email: result.user.email, username: result.user.username }));
       errorMessage.textContent = 'Account created. Choose an avatar to finish setting up your profile.';

@@ -19,8 +19,8 @@
     body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:hidden}
     button,input,select{font:inherit}button{color:inherit;cursor:pointer}a{color:inherit;text-decoration:none}h1,h2,p{margin:0}
     button:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
-    body .app{min-height:100vh;display:grid;grid-template-columns:240px minmax(0,1fr)}
-    body aside{position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding:24px 16px;background:#1e1a3b;border-right:1px solid var(--line)}
+    body .app{width:100%;min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:240px minmax(0,1fr)}
+    body aside{position:sticky;grid-column:1;grid-row:1;align-self:start;top:0;z-index:30;width:240px;height:100vh;height:100dvh;max-height:100dvh;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding:24px 16px;background:#1e1a3b;border-right:1px solid var(--line);overscroll-behavior:contain}
     .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;padding:0 8px}
     .mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--coral);color:var(--bg);transform:rotate(-8deg)}
     body .new,body .create{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:99px;padding:13px 20px;background:var(--lime);color:var(--bg);font-weight:800}
@@ -28,9 +28,9 @@
     .nav-group-title{padding:0 12px 4px;font-size:12px;color:var(--muted)}
     body .nav button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:12px;background:transparent;color:#cdc8e8;text-align:left}
     body .nav button:hover,body .nav button.active{background:var(--paper);color:var(--lime)}
-    .nav i{width:20px;text-align:center}.nav-workspace{margin-top:auto}
+    .nav svg,.new svg,.signin svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.nav-workspace{margin-top:auto}
     .tip{padding:14px;border-radius:16px;background:var(--paper);font-size:13px;color:var(--muted)}.tip strong{display:block;color:var(--ink)}
-    body main{width:100%;padding:28px clamp(18px,4vw,56px) 60px}
+    body main{grid-column:2;min-width:0;width:auto;padding:28px clamp(18px,4vw,56px) 60px}
     .top{display:flex;justify-content:flex-end;margin-bottom:18px}
     .avatar{width:44px;height:44px;padding:0;overflow:hidden;border:2px solid var(--lime);border-radius:50%;background:var(--paper);font-weight:800}.avatar img{width:100%;height:100%;object-fit:cover}
     .greeting{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:26px}
@@ -70,7 +70,8 @@
     .panel label{display:block;margin:10px 0}.panel input:not([type=color]),.panel select{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.panel input[type=color]{display:block}
     .mobile-menu-toggle{display:none}
     @media(max-width:850px){
-      body .app{display:block}
+      body .app{display:block;width:100%}
+      body main{width:100%;min-width:0}
       body .mobile-menu-toggle{display:grid;place-items:center;position:fixed;z-index:41;top:14px;left:14px;width:44px;height:44px;border:1px solid var(--line);border-radius:13px;background:var(--paper)}
       body aside{position:fixed;z-index:40;left:0;width:min(300px,85vw);height:100dvh;padding-top:72px;transform:translateX(-105%);transition:transform .25s}
       body.mobile-menu-open aside{transform:none}body.mobile-menu-open:after{content:"";position:fixed;inset:0;z-index:39;background:#0009}
@@ -101,6 +102,30 @@
     .platform-icon{width:auto;height:auto;place-items:start;background:none;color:var(--lime);font-size:20px}
     body .card,body .pricing-card,.empty{border-radius:12px}
     @media(prefers-reduced-motion:reduce){.hero-video iframe{display:none}}
+    /* Landing page palette and banner video */
+    :root{--bg:#0e0f0d;--paper:#171915;--line:#34372f;--muted:#a6aa9d;--ink:#f4f4ee;--lime:#d9fa68;--mint:#d9fa68;--coral:#e96b50;--violet:#b9b4a5}
+    body aside{background:#11120f;border-right-color:#292b25}
+    .mark{color:#11120f}
+    body .new,body .create{background:var(--lime);color:#171816;border-radius:9px}
+    .nav-group-title{color:#8f9387;text-transform:uppercase;letter-spacing:.08em;font-size:10px;font-weight:700}
+    body .nav button,body .nav a{border-radius:7px}
+    body .nav button:hover,body .nav button.active,body .nav a:hover{background:#20221c;color:#f4f4ee}
+    body .nav button.active{box-shadow:inset 2px 0 var(--lime)}
+    body .nav button.active i{color:var(--lime)}
+    body .nav i{color:#9b9e93}
+    .signin,.top a,.top button:not(.avatar),[id*="signin" i],[class*="sign-in" i]{border-radius:8px!important}
+    body .hero,body .hero[data-slide]{isolation:isolate;background:#0e0f0d;border:1px solid #2c2e27}
+    .hero-video{z-index:0}
+    .hero-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .hero-video:after{z-index:1;background:linear-gradient(90deg,#0e0f0df2 0%,#0e0f0dc9 48%,#0e0f0d44 100%)}
+    .hero-copy{z-index:2}
+    .hero-link{border-radius:8px;background:var(--lime);color:#171816}
+    .hero-controls{z-index:3}
+    body .platform-tool,body .card,body .pricing-card,.empty{background:#141510;border-color:#2d3029}
+    .platform-icon{color:#171816}
+    .row-head button{color:var(--lime)}
+    .avatar{border-color:var(--lime)}
+    @media(max-width:850px){.hero-video:after{background:linear-gradient(90deg,#0e0f0de8,#0e0f0d88)}}
   </style>
 </head>
 <body>
@@ -108,31 +133,31 @@
   <div class="app">
     <aside>
       <div class="brand"><span class="mark">k</span>Klicqq</div>
-      <button class="new" id="newDesign"><i class="fa-solid fa-plus" aria-hidden="true"></i> Klicqq</button>
+      <button class="new" id="newDesign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Klicqq</button>
       <nav class="nav" id="mainNavigation" aria-label="Main navigation">
         <div class="nav-group"><span class="nav-group-title">Create</span>
-          <button id="navVideo"><i class="fa-solid fa-film"></i> Video studio</button>
-          <button id="navTemplates"><i class="fa-solid fa-pen-ruler"></i> Canvas</button>
-          <button id="navClipper"><i class="fa-solid fa-scissors"></i> Video clipper</button>
-          <button id="navLive"><i class="fa-solid fa-tower-broadcast"></i> Live</button>
+          <button id="navVideo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg> Video studio</button>
+          <button id="navTemplates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 16l7-7 3 3M8 9h.01"/></svg> Canvas</button>
+          <button id="navClipper"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.5 8.5 12 12m-12-5 12-12"/></svg> Video clipper</button>
+          <button id="navLive"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7 7a7 7 0 0 0 0 10m10 0a7 7 0 0 0 0-10M4 4a11 11 0 0 0 0 16m16 0a11 11 0 0 0 0-16"/></svg> Live</button>
         </div>
         <div class="nav-group"><span class="nav-group-title">Community &amp; Assets</span>
-          <button id="navYard"><i class="fa-solid fa-user-group"></i> Meet</button>
-          <button id="brandKitButton"><i class="fa-solid fa-palette"></i> Brand kit</button>
+          <button id="navYard"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2-6 6-6s6 2 6 6m1-11a3 3 0 0 1 0 6m2 0c2 .5 3 2 3 5"/></svg> Meet</button>
+          <button id="brandKitButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-4.8-4-8.7-9-8.7Z"/><path d="M7.5 10h.01M11 7.5h.01M15 9h.01"/></svg> Brand kit</button>
         </div>
         <div class="nav-group nav-workspace"><span class="nav-group-title">Workspace</span>
-          <button id="navProjects"><i class="fa-solid fa-folder-open"></i> Your projects</button>
-          <button id="navHistory"><i class="fa-solid fa-clock-rotate-left"></i> History</button>
-          <a href="pricing.html"><i class="fa-solid fa-tag"></i> Pricing</a>
-          <button id="navTrash" class="nav-trash"><i class="fa-solid fa-trash-can"></i> Trash</button>
+          <button id="navProjects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Your projects</button>
+          <button id="navHistory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5m4-1v5l3 2"/></svg> History</button>
+          <a href="pricing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 16-3-3 16-5-6-8-2zM12 14l5-6"/></svg> Pricing</a>
+          <button id="navTrash" class="nav-trash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg> Trash</button>
         </div>
       </nav>
-      <a class="signin" href="/login.html"><i class="fa-regular fa-circle-user"></i> Sign in</a>
+      <a class="signin" id="sidebarAuth" href="/login.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Sign in</span></a>
     </aside>
     <main>
       <div class="top"><button class="avatar" id="profileButton" data-profile-avatar aria-label="Open your profile" title="Your profile">M</button></div>
       <section class="greeting"><div><h1 id="greetingTitle">Create your next idea.</h1><p class="sub">Design, edit, and share from one creative workspace.</p></div><button class="create" id="heroCreate"><i class="fa-solid fa-plus" aria-hidden="true"></i> Klicqq</button></section>
-      <section class="hero" id="heroShowcase" data-slide="design" aria-label="What you can do with Klicqq"><div class="hero-video" aria-hidden="true"><iframe src="https://www.youtube-nocookie.com/embed/5IJYS7oIVgI?autoplay=1&mute=1&loop=1&playlist=5IJYS7oIVgI&controls=0&playsinline=1&rel=0" title="Background video" tabindex="-1" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="hero-copy" aria-live="polite"><div class="eyebrow" id="heroEyebrow">DESIGN STUDIO</div><h2 id="heroTitle">Design it your way.</h2><p id="heroDescription">Create thumbnails, posts, and graphics with editable text, shapes, colors, and images.</p><div class="hero-actions"><a class="hero-link" id="heroLink" href="editor.html">Open Design Studio →</a></div></div><div class="art" id="heroArt" data-slide="design" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i><small id="heroArtLabel">DESIGN YOUR MOMENT</small></div><div class="hero-controls" role="group" aria-label="Klicqq feature slides"><button class="hero-arrow" id="heroPrevious" type="button" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button><div class="hero-dots" id="heroDots"></div><button class="hero-arrow" id="heroNext" type="button" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button></div></section>
+      <section class="hero" id="heroShowcase" data-slide="design" aria-label="What you can do with Klicqq"><div class="hero-video" aria-hidden="true"><video src="/assets/videos/1.mp4" autoplay muted loop playsinline preload="metadata"></video></div><div class="hero-copy" aria-live="polite"><div class="eyebrow" id="heroEyebrow">DESIGN STUDIO</div><h2 id="heroTitle">Design it your way.</h2><p id="heroDescription">Create thumbnails, posts, and graphics with editable text, shapes, colors, and images.</p><div class="hero-actions"><a class="hero-link" id="heroLink" href="editor.html">Open Design Studio →</a></div></div><div class="art" id="heroArt" data-slide="design" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i><small id="heroArtLabel">DESIGN YOUR MOMENT</small></div><div class="hero-controls" role="group" aria-label="Klicqq feature slides"><button class="hero-arrow" id="heroPrevious" type="button" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><div class="hero-dots" id="heroDots"></div><button class="hero-arrow" id="heroNext" type="button" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div></section>
       <section class="platform-tools" aria-label="Explore Klicqq tools">
         <a class="platform-tool" href="editor.html?blank=1" style="--c:#ffd54a"><span class="platform-icon"><i class="fa-solid fa-pen-ruler"></i></span><span><strong>Design studio</strong><small>Create thumbnails, posts, flyers, and more.</small></span></a>
         <a class="platform-tool" href="video.html" style="--c:#7ee8c5"><span class="platform-icon"><i class="fa-solid fa-film"></i></span><span><strong>Video studio</strong><small>Edit clips, voiceovers, audio, and captions.</small></span></a>
