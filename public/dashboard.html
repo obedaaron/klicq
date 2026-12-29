@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17142f">
-  <title>Klicqq — Your creative workspace</title>
+  <title>Klicqq: Your creative workspace</title>
   <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="/assets/klicqq-icon-192.png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="/css/site-theme.css">
   <link rel="stylesheet" href="/css/professional.css?v=0.1.42">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('klicqq-dashboard-theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
   <script defer src="/js/pwa.js"></script>
   <style>
     :root{color-scheme:dark;--ink:#f5f1ff;--muted:#aaa4cc;--line:#3b3566;--paper:#221e43;--lime:#ffd54a;--violet:#8d96ff;--bg:#17142f;--coral:#ff6a55;--mint:#7ee8c5}
@@ -20,7 +21,7 @@
     button,input,select{font:inherit}button{color:inherit;cursor:pointer}a{color:inherit;text-decoration:none}h1,h2,p{margin:0}
     button:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
     body .app{width:100%;min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:240px minmax(0,1fr)}
-    body aside{position:sticky;grid-column:1;grid-row:1;align-self:start;top:0;z-index:30;width:240px;height:100vh;height:100dvh;max-height:100dvh;overflow-y:auto;display:flex;flex-direction:column;gap:18px;padding:24px 16px;background:#1e1a3b;border-right:1px solid var(--line);overscroll-behavior:contain}
+    body aside{position:relative;grid-column:1;grid-row:1;align-self:stretch;z-index:30;width:240px;height:auto;min-height:100vh;min-height:100dvh;overflow:visible;display:flex;flex-direction:column;gap:18px;padding:24px 16px;background:#1e1a3b;border-right:1px solid var(--line)}
     .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;padding:0 8px}
     .mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--coral);color:var(--bg);transform:rotate(-8deg)}
     body .new,body .create{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:99px;padding:13px 20px;background:var(--lime);color:var(--bg);font-weight:800}
@@ -61,6 +62,7 @@
     .empty{display:none;padding:30px;border:2px dashed var(--line);border-radius:18px;text-align:center;color:var(--muted)}.empty.show{display:block}
     body .pricing-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:34px;padding:24px;border:1px solid var(--line);border-radius:22px;background:var(--paper)}
     .pricing-price strong{font-size:36px}.pricing-status{padding:6px 12px;border-radius:99px;background:#fff1;font-size:12px}
+    .pricing-options{display:flex;align-items:center;gap:22px}.pricing-option{display:grid;gap:1px}.pricing-option b{font-size:10px;letter-spacing:.1em;color:var(--muted)}.pricing-option strong{font-size:30px;line-height:1.15}.pricing-option span{font-size:12px;color:var(--muted)}
     .quick-start-dialog{display:none;position:fixed;inset:0;z-index:50;align-items:center;justify-content:center;padding:20px;background:#0b0920cc;backdrop-filter:blur(6px)}.quick-start-dialog[aria-hidden="false"]{display:flex}
     .quick-start-card,body .panel{width:min(600px,100%);max-height:90vh;overflow:auto;padding:24px;border:1px solid var(--line);border-radius:24px;background:#1e1a3b;color:var(--ink)}
     .quick-start-heading{display:flex;justify-content:space-between;gap:16px;margin-bottom:18px}.quick-start-options{display:grid;gap:10px}
@@ -73,7 +75,7 @@
       body .app{display:block;width:100%}
       body main{width:100%;min-width:0}
       body .mobile-menu-toggle{display:grid;place-items:center;position:fixed;z-index:41;top:14px;left:14px;width:44px;height:44px;border:1px solid var(--line);border-radius:13px;background:var(--paper)}
-      body aside{position:fixed;z-index:40;left:0;width:min(300px,85vw);height:100dvh;padding-top:72px;transform:translateX(-105%);transition:transform .25s}
+      body aside{position:fixed;z-index:40;top:0;left:0;width:min(300px,85vw);height:100dvh;max-height:100dvh;overflow-y:auto;padding-top:72px;transform:translateX(-105%);transition:transform .25s}
       body.mobile-menu-open aside{transform:none}body.mobile-menu-open:after{content:"";position:fixed;inset:0;z-index:39;background:#0009}
       .greeting{flex-direction:column;align-items:stretch}.art{right:-20px;opacity:.3}
       .platform-tools{grid-template-columns:repeat(2,1fr)}
@@ -89,7 +91,7 @@
     body .nav button,body .nav a{display:flex;align-items:center;gap:12px;width:100%;padding:9px 12px;border:0;border-radius:8px;background:transparent;color:#c4c4ce;font-size:14px}
     body .nav button:hover,body .nav button.active,body .nav a:hover{background:#22222a;color:#fff}
     body .nav button.active i{color:var(--lime)}.nav i{color:#80808d}
-    .signin,.top a,.top button:not(.avatar),[id*="signin" i],[class*="sign-in" i]{display:inline-flex!important;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 18px!important;border:1px solid #3a3a46!important;border-radius:10px!important;background:#f4f4f6!important;color:#101014!important;font-weight:600;transition:background .16s}
+    .signin,.top a,.top button:not(.avatar):not(.theme-toggle),[id*="signin" i],[class*="sign-in" i]{display:inline-flex!important;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 18px!important;border:1px solid #3a3a46!important;border-radius:10px!important;background:#f4f4f6!important;color:#101014!important;font-weight:600;transition:background .16s}
     .signin:hover,.top a:hover{background:var(--lime)!important}
     body h1{font-size:clamp(30px,3.6vw,42px);letter-spacing:-.025em}
     body .hero,body .hero[data-slide]{min-height:340px;align-items:flex-end;background:#000;border-radius:16px}
@@ -126,55 +128,79 @@
     .row-head button{color:var(--lime)}
     .avatar{border-color:var(--lime)}
     @media(max-width:850px){.hero-video:after{background:linear-gradient(90deg,#0e0f0de8,#0e0f0d88)}}
+    .top{gap:10px;align-items:center}
+    .theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 13px;border:1px solid #3a3a46;border-radius:8px;background:#171915;color:var(--ink);font-size:13px;font-weight:600}
+    .theme-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    html[data-theme="light"]{color-scheme:light;--bg:#f7f7f4;--paper:#fff;--line:#e3e5de;--muted:#6f7169;--ink:#171816;--lime:#d9fa68;--mint:#526b25;--coral:#e96b50;--violet:#7764ed}
+    html[data-theme="light"] body{background:var(--bg);color:var(--ink)}
+    html[data-theme="light"] body aside{background:#fff;border-right-color:var(--line)}
+    html[data-theme="light"] .nav-group-title{color:#777970}
+    html[data-theme="light"] body .nav button,html[data-theme="light"] body .nav a{color:#55584f}
+    html[data-theme="light"] body .nav button:hover,html[data-theme="light"] body .nav button.active,html[data-theme="light"] body .nav a:hover{background:#f0f2eb;color:#171816}
+    html[data-theme="light"] body .nav button.active{box-shadow:inset 2px 0 #78952d}
+    html[data-theme="light"] .nav svg{color:#666a60}
+    html[data-theme="light"] .theme-toggle{background:#fff;border-color:#d8dacf;color:#171816}
+    html[data-theme="light"] body .platform-tool,html[data-theme="light"] body .card,html[data-theme="light"] body .pricing-card,html[data-theme="light"] .empty{background:#fff;border-color:#e3e5de;color:#171816}
+    html[data-theme="light"] .platform-tool small,html[data-theme="light"] .card-info span,html[data-theme="light"] .pricing-copy p{color:#6f7169}
+    html[data-theme="light"] .quick-start-card,html[data-theme="light"] body .panel{background:#fff;color:#171816}
+    html[data-theme="light"] body .quick-start-choice{background:#f7f7f4;color:#171816;border-color:#e3e5de}
+    html[data-theme="light"] .quick-start-choice small{color:#6f7169}
+    html[data-theme="light"] .panel input:not([type=color]),html[data-theme="light"] .panel select{background:#fff;color:#171816;border-color:#d8dacf}
+    html[data-theme="light"] .pricing-status{background:#eff0eb;color:#55584f}
   </style>
+  <link rel="stylesheet" href="/css/dashboard-refresh.css?v=20261229-2">
 </head>
 <body>
   <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNavigation"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
   <div class="app">
     <aside>
-      <div class="brand"><span class="mark">k</span>Klicqq</div>
-      <button class="new" id="newDesign"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Klicqq</button>
+      <a class="brand" href="/dashboard.html"><span class="mark">k</span><span>Klicqq</span></a>
+      <button class="new" id="newDesign" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Create new</span></button>
       <nav class="nav" id="mainNavigation" aria-label="Main navigation">
-        <div class="nav-group"><span class="nav-group-title">Create</span>
-          <button id="navVideo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg> Video studio</button>
-          <button id="navTemplates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 16l7-7 3 3M8 9h.01"/></svg> Canvas</button>
-          <button id="navClipper"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.5 8.5 12 12m-12-5 12-12"/></svg> Video clipper</button>
-          <button id="navLive"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7 7a7 7 0 0 0 0 10m10 0a7 7 0 0 0 0-10M4 4a11 11 0 0 0 0 16m16 0a11 11 0 0 0 0-16"/></svg> Live</button>
+        <div class="nav-group">
+          <span class="nav-group-title">CREATE</span>
+          <button id="navDesignStudio" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 16l7-7 3 3M8 9h.01"/></svg>Design Studio</button>
+          <a class="nav-link" href="/video.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>Video Editor</a>
+          <button id="navClipper" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.5 8.5 12 12m-12-5 12-12"/></svg>Video Clipper</button>
+          <button id="navYard" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2-6 6-6s6 2 6 6m1-11a3 3 0 0 1 0 6m2 0c2 .5 3 2 3 5"/></svg>Meet creators</button>
+          <button id="navLive" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7 7a7 7 0 0 0 0 10m10 0a7 7 0 0 0 0-10M4 4a11 11 0 0 0 0 16m16 0a11 11 0 0 0 0-16"/></svg>Live</button>
         </div>
-        <div class="nav-group"><span class="nav-group-title">Community &amp; Assets</span>
-          <button id="navYard"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2-6 6-6s6 2 6 6m1-11a3 3 0 0 1 0 6m2 0c2 .5 3 2 3 5"/></svg> Meet</button>
-          <button id="brandKitButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-4.8-4-8.7-9-8.7Z"/><path d="M7.5 10h.01M11 7.5h.01M15 9h.01"/></svg> Brand kit</button>
+        <div class="nav-group">
+          <span class="nav-group-title">TEMPLATES &amp; PROJECTS</span>
+          <button id="navTemplates" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="12" height="18" rx="2"/><path d="M8 7h4m-4 4h4M18 7v10"/></svg>Templates</button>
+          <button id="navProjects" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Your projects</button>
+          <button id="navHistory" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5m4-1v5l3 2"/></svg>History</button>
+          <button id="brandKitButton" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-4.8-4-8.7-9-8.7Z"/><path d="M7.5 10h.01M11 7.5h.01M15 9h.01"/></svg>Brand kit</button>
         </div>
-        <div class="nav-group nav-workspace"><span class="nav-group-title">Workspace</span>
-          <button id="navProjects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Your projects</button>
-          <button id="navHistory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5m4-1v5l3 2"/></svg> History</button>
-          <a href="pricing.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 16-3-3 16-5-6-8-2zM12 14l5-6"/></svg> Pricing</a>
-          <button id="navTrash" class="nav-trash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg> Trash</button>
-        </div>
+        <button id="navTrash" class="nav-trash" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg>Trash</button>
       </nav>
+      <div class="sidebar-space"><span class="space-mark">K</span><span><strong>My workspace</strong><small>Personal space</small></span><span class="space-more">···</span></div>
       <a class="signin" id="sidebarAuth" href="/login.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Sign in</span></a>
     </aside>
     <main>
-      <div class="top"><button class="avatar" id="profileButton" data-profile-avatar aria-label="Open your profile" title="Your profile">M</button></div>
-      <section class="greeting"><div><h1 id="greetingTitle">Create your next idea.</h1><p class="sub">Design, edit, and share from one creative workspace.</p></div><button class="create" id="heroCreate"><i class="fa-solid fa-plus" aria-hidden="true"></i> Klicqq</button></section>
-      <section class="hero" id="heroShowcase" data-slide="design" aria-label="What you can do with Klicqq"><div class="hero-video" aria-hidden="true"><video src="/assets/videos/1.mp4" autoplay muted loop playsinline preload="metadata"></video></div><div class="hero-copy" aria-live="polite"><div class="eyebrow" id="heroEyebrow">DESIGN STUDIO</div><h2 id="heroTitle">Design it your way.</h2><p id="heroDescription">Create thumbnails, posts, and graphics with editable text, shapes, colors, and images.</p><div class="hero-actions"><a class="hero-link" id="heroLink" href="editor.html">Open Design Studio →</a></div></div><div class="art" id="heroArt" data-slide="design" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i><small id="heroArtLabel">DESIGN YOUR MOMENT</small></div><div class="hero-controls" role="group" aria-label="Klicqq feature slides"><button class="hero-arrow" id="heroPrevious" type="button" aria-label="Previous slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><div class="hero-dots" id="heroDots"></div><button class="hero-arrow" id="heroNext" type="button" aria-label="Next slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div></section>
-      <section class="platform-tools" aria-label="Explore Klicqq tools">
-        <a class="platform-tool" href="editor.html?blank=1" style="--c:#ffd54a"><span class="platform-icon"><i class="fa-solid fa-pen-ruler"></i></span><span><strong>Design studio</strong><small>Create thumbnails, posts, flyers, and more.</small></span></a>
-        <a class="platform-tool" href="video.html" style="--c:#7ee8c5"><span class="platform-icon"><i class="fa-solid fa-film"></i></span><span><strong>Video studio</strong><small>Edit clips, voiceovers, audio, and captions.</small></span></a>
-        <a class="platform-tool" href="clipper.html" style="--c:#ff6a55"><span class="platform-icon"><i class="fa-solid fa-scissors"></i></span><span><strong>Video clipper</strong><small>Trim videos and prepare shareable clips.</small></span></a>
-        <a class="platform-tool" href="social.html" style="--c:#c9bfff"><span class="platform-icon"><i class="fa-solid fa-user-group"></i></span><span><strong>Meet</strong><small>Discover work, share stories, and collaborate.</small></span></a>
-        <a class="platform-tool platform-tool-live" href="social.html?view=live" style="--c:#ff8fc7"><span class="platform-icon"><i class="fa-solid fa-tower-broadcast"></i></span><span><strong>Live</strong><small>Go live, watch creators, and chat.</small></span></a>
-      </section>
-      <section id="recentProjects"><div class="row-head"><h2>Pick up where you left off</h2><button id="seeAll">See all projects →</button></div>
-        <div class="cards" id="cards"></div>
-        <div class="empty" id="empty">Your projects will show up here as you create them. Start with a blank canvas to make your first one.</div>
-      </section>
-      <section class="pricing-card" aria-label="Klicqq Pro pricing"><div class="pricing-copy"><span class="pricing-kicker">KLICQQ PRO</span><h2>One creative workspace. One simple plan.</h2><p>Full access to the creator toolkit, built around a $9 monthly membership.</p></div><div class="pricing-price"><strong>$9</strong><span> / month</span></div><a class="hero-link" href="pricing.html">View pricing</a><span class="pricing-status">Coming soon · billing not active</span></section>
+      <header class="top"><a class="mobile-brand" href="/dashboard.html" aria-label="Klicqq dashboard"><span class="mark">k</span><span>Klicqq</span></a><div class="breadcrumb"><span class="breadcrumb-dot"></span>Workspace <span class="breadcrumb-slash">/</span> Home</div><div class="top-actions"><a class="notification-button" href="/history.html" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></a><a class="pricing-top" href="/pricing.html"><span class="pricing-spark">✦</span><strong>Pricing</strong></a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.3A8.5 8.5 0 0 1 8.7 3.5 8.5 8.5 0 1 0 20.5 15.3Z"/></svg></button><button class="avatar" id="profileButton" data-profile-avatar aria-label="Open account menu" aria-expanded="false" aria-controls="profileMenu" title="Your account">M</button><div class="profile-menu" id="profileMenu" hidden><a id="profileMenuAccount" href="/login.html">Sign in</a><a href="/pricing.html">Pricing</a><button id="profileMenuLogout" type="button" hidden>Log out</button></div></div></header>
+      <section class="greeting"><div><span class="welcome-kicker">YOUR CREATIVE SPACE</span><h1 id="greetingTitle">What are we making today?</h1><p class="sub">Choose a tool and get started.</p></div><button class="create" id="heroCreate" type="button"><i class="fa-solid fa-plus" aria-hidden="true"></i>Start creating</button></section>
+      <section class="popular-section" aria-label="Popular creative tools"><div class="section-heading"><div><span class="welcome-kicker">PICK UP A TOOL</span><h2>Popular features</h2></div><button class="text-link" id="allTools" type="button">All tools <span>›</span></button></div><div class="popular-grid">
+        <a class="popular-card design-card" href="/editor.html?blank=1"><div class="popular-visual"><div class="visual-stack stack-design"><span class="visual-shape shape-sun">✦</span><span class="visual-shape shape-photo">K</span><span class="visual-caption">MAKE A<br>GOOD THING</span></div><span class="feature-tag">DESIGN STUDIO</span></div><div class="popular-info"><span><strong>Design studio</strong><small>Posters, covers and more</small></span><b>↗</b></div></a>
+        <a class="popular-card video-card" href="/video.html"><div class="popular-visual"><video src="/assets/videos/2.mp4" muted loop autoplay playsinline preload="metadata"></video><span class="video-play">▶</span><span class="feature-tag">VIDEO EDITOR</span></div><div class="popular-info"><span><strong>Video editor</strong><small>Build a story from your clips</small></span><b>↗</b></div></a>
+        <a class="popular-card clip-card" href="/clipper.html"><div class="popular-visual"><video src="/assets/videos/3.mp4" muted loop autoplay playsinline preload="metadata"></video><span class="video-play">▶</span><span class="feature-tag">VIDEO CLIPPER</span></div><div class="popular-info"><span><strong>Video clipper</strong><small>Find a moment and trim it</small></span><b>↗</b></div></a>
+        <a class="popular-card meet-card" href="/social.html"><div class="popular-visual"><div class="meet-art"><span>Meet<br>your<br>people.</span><i class="fa-solid fa-user-group"></i></div><span class="feature-tag">COMMUNITY</span></div><div class="popular-info"><span><strong>Meet creators</strong><small>Share work and find your people</small></span><b>↗</b></div></a>
+      </div></section>
+      <section id="recentProjects" class="projects-section"><div class="section-heading"><div><span class="welcome-kicker">YOUR WORK</span><h2 id="projectHeading">Pick up where you left off</h2></div><button id="seeAll" class="text-link">See all <span>›</span></button></div><div class="cards" id="cards"></div><div class="empty" id="empty">Your projects will show up here as you create them.</div></section>
+      <section class="inspiration-section" aria-label="Creative inspiration"><div class="section-heading"><div><span class="welcome-kicker">A LITTLE INSPIRATION</span><h2>Ideas in motion</h2></div><a class="text-link" href="/video.html">Open video editor <span>›</span></a></div><div class="inspiration-filters" role="group" aria-label="Inspiration categories"><button class="inspiration-filter active" type="button" data-filter="all">For you</button><button class="inspiration-filter" type="button" data-filter="video">Video</button><button class="inspiration-filter" type="button" data-filter="design">Design</button><button class="inspiration-filter" type="button" data-filter="community">Social posts</button></div><div class="inspiration-grid">
+        <a class="inspiration-item item-tall" data-category="video" href="/video.html"><video src="/assets/videos/1.mp4" muted loop autoplay playsinline preload="metadata"></video><span class="inspiration-overlay"><small>VIDEO IDEAS</small><strong>Find your next point of view</strong></span><span class="inspiration-play">▶</span></a>
+        <a class="inspiration-item item-short" data-category="design" href="/editor.html?blank=1"><div class="inspiration-art art-paper"><span>IDEAS<br>TAKE<br>SHAPE</span><i>✳</i></div><span class="inspiration-overlay"><small>DESIGN</small><strong>Make a cover that stops the scroll</strong></span></a>
+        <a class="inspiration-item item-mid" data-category="video" href="/video.html"><video src="/assets/videos/2.mp4" muted loop autoplay playsinline preload="metadata"></video><span class="inspiration-overlay"><small>VIDEO</small><strong>Turn a small moment into a story</strong></span><span class="inspiration-play">▶</span></a>
+        <a class="inspiration-item item-short" data-category="design" href="/editor.html?blank=1"><div class="inspiration-art art-lime"><span>MAKE<br>ROOM<br>FOR PLAY</span><i>↗</i></div><span class="inspiration-overlay"><small>POSTER</small><strong>Try a louder color story</strong></span></a>
+        <a class="inspiration-item item-tall" data-category="video" href="/clipper.html"><video src="/assets/videos/3.mp4" muted loop autoplay playsinline preload="metadata"></video><span class="inspiration-overlay"><small>CLIPS</small><strong>Cut straight to the good part</strong></span><span class="inspiration-play">▶</span></a>
+        <a class="inspiration-item item-mid" data-category="community" href="/social.html"><div class="inspiration-art art-violet"><span>CREATE<br>TOGETHER</span><i>✺</i></div><span class="inspiration-overlay"><small>COMMUNITY</small><strong>Share what you are making</strong></span></a>
+      </div></section>
     </main>
+    <nav class="mobile-bottom-nav" aria-label="Dashboard navigation"><a class="active" href="/dashboard.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="#recentProjects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Projects</span></a></nav>
   </div>
-  <div id="quickStartDialog" class="quick-start-dialog" role="dialog" aria-modal="true" aria-labelledby="quickStartTitle" aria-hidden="true"><section class="quick-start-card"><header class="quick-start-heading"><div><p class="eyebrow">KLICQQ WORKSPACE</p><h2 id="quickStartTitle">What would you like to do?</h2><p>Choose a place to start. You can come back here any time.</p></div><button class="btn icon-close" id="closeQuickStart" type="button" aria-label="Close quick start"><i class="fa-solid fa-xmark"></i></button></header><div class="quick-start-options"><button class="quick-start-choice" id="quickStartDesign" type="button"><span class="quick-start-icon"><i class="fa-solid fa-pen-ruler"></i></span><span><strong>Create a design</strong><small>Make a thumbnail, post, flyer, or presentation.</small></span><b aria-hidden="true">→</b></button><button class="quick-start-choice" id="quickStartVideo" type="button"><span class="quick-start-icon"><i class="fa-solid fa-film"></i></span><span><strong>Create a video clip</strong><small>Edit clips, add sound, and prepare a video.</small></span><b aria-hidden="true">→</b></button><button class="quick-start-choice" id="quickStartCreators" type="button"><span class="quick-start-icon"><i class="fa-solid fa-user-group"></i></span><span><strong>Meet new creators</strong><small>Discover creative people and their work.</small></span><b aria-hidden="true">→</b></button></div></section></div>
+  <div id="quickStartDialog" class="quick-start-dialog" role="dialog" aria-modal="true" aria-labelledby="quickStartTitle" aria-hidden="true"><section class="quick-start-card"><header class="quick-start-heading"><div><p class="eyebrow">KLICQQ WORKSPACE</p><h2 id="quickStartTitle">What would you like to do?</h2><p>Choose a place to start. You can come back here any time.</p></div><button class="btn icon-close" id="closeQuickStart" type="button" aria-label="Close quick start"><i class="fa-solid fa-xmark"></i></button></header><div class="quick-start-options"><button class="quick-start-choice" id="quickStartDesign" type="button"><span class="quick-start-icon"><i class="fa-solid fa-pen-ruler"></i></span><span><strong>Create a design</strong><small>Make a thumbnail, post, flyer, or presentation.</small></span><b aria-hidden="true">→</b></button><button class="quick-start-choice" id="quickStartCreators" type="button"><span class="quick-start-icon"><i class="fa-solid fa-user-group"></i></span><span><strong>Meet new creators</strong><small>Discover creative people and their work.</small></span><b aria-hidden="true">→</b></button></div></section></div>
   <div id="templateDialog" style="display:none;position:fixed;inset:0;background:#0b0920cc;z-index:50;align-items:center;justify-content:center;padding:20px"><section class="panel" style="width:min(920px,100%)"><div class="row-head"><div><p class="eyebrow">MAKE SOMETHING NEW</p><h2>Choose a design type</h2></div><button class="btn icon-close" id="closeTemplates" aria-label="Close design types"><i class="fa-solid fa-xmark"></i></button></div><div id="templateGrid" class="cards"></div></section></div>
   <div id="brandDialog" style="display:none;position:fixed;inset:0;background:#0b0920cc;z-index:50;align-items:center;justify-content:center;padding:20px"><section class="panel" style="width:min(430px,100%)"><div class="row-head"><h2>Your brand kit</h2><button class="btn icon-close" id="closeBrand" aria-label="Close brand kit"><i class="fa-solid fa-xmark"></i></button></div><label>Brand name<input id="brandName" class="field"></label><label>Primary color<input id="brandPrimary" type="color" value="#7764ed"></label><label>Secondary color<input id="brandSecondary" type="color" value="#d9fa68"></label><label>Brand typeface<select id="brandFont"><option>Arial</option><option>Georgia</option><option>Impact</option><option>Trebuchet MS</option><option>Courier New</option></select></label><button id="saveBrand" class="create">Save brand kit</button></section></div>
-  <script src="/js/dialog.js"></script><script src="/js/identity.js"></script><script type="module" src="/js/dashboard.js"></script>
+  <script src="/js/dialog.js"></script><script src="/js/identity.js"></script><script type="module" src="/js/dashboard.js?v=20261229-2"></script>
 </body>
 </html>

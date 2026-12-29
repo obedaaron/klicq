@@ -9,7 +9,23 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const root = path.join(projectRoot, 'public');
 const port = Number(process.env.PORT || 4177);
 const host = process.env.HOST || '127.0.0.1';
-const handleApi = await createKlicqqBackend(projectRoot);
+let handleApi;
+try {
+  handleApi = await createKlicqqBackend(projectRoot);
+} catch (error) {
+  const reason = error?.code || error?.message || 'unknown database error';
+  console.error(`Klicqq could not connect to Neon during startup (${reason}). Static pages will still be served, and API requests will return 503 until the database is reachable.`);
+  handleApi = async (request, response, url) => {
+    if (!url.pathname.startsWith('/api/')) return false;
+    response.writeHead(503, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'Retry-After': '30',
+    });
+    response.end(JSON.stringify({ error: 'Klicqq could not reach the Neon database. Check the Internet/DNS connection and DATABASE_URL in .env, then restart the server.' }));
+    return true;
+  };
+}
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',

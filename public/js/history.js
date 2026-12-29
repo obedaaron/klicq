@@ -1,4 +1,4 @@
-import { listProjects, loadMediaSession } from './storage.js';
+import { listProjects } from './storage.js';
 
 const $ = selector => document.querySelector(selector);
 const STATE_KEY = 'klicqq-social-local';
@@ -172,7 +172,7 @@ async function fillPicture(frame, item) {
   frame.replaceChildren(symbol);
 }
 
-function historyDestination(item){if(item.type==='project')return 'editor.html?project='+encodeURIComponent(item.targetId||item.id.replace('project:',''));if(item.type==='video')return 'video.html';const postId=item.postId||(['post','like','favorite','bookmark','repost','comment','share_post','post_visibility'].includes(item.type)?item.targetId:null);if(postId)return 'social.html?view=feed&post='+encodeURIComponent(postId);if(item.type==='follow'||item.type==='unfollow'||item.type==='follow_request')return 'social.html?view=profile&creator='+encodeURIComponent(item.targetId||'');if(item.type==='story')return 'social.html?view=profile&tab=stories';if(item.type==='work_share'||item.type==='work_visibility'||item.type==='template')return 'index.html#recentProjects';if(item.type==='message'||item.type==='group')return 'social.html?view=messages';return 'social.html?view=profile'}
+function historyDestination(item){if(item.type==='project')return 'editor.html?project='+encodeURIComponent(item.targetId||item.id.replace('project:',''));const postId=item.postId||(['post','like','favorite','bookmark','repost','comment','share_post','post_visibility'].includes(item.type)?item.targetId:null);if(postId)return 'social.html?view=feed&post='+encodeURIComponent(postId);if(item.type==='follow'||item.type==='unfollow'||item.type==='follow_request')return 'social.html?view=profile&creator='+encodeURIComponent(item.targetId||'');if(item.type==='story')return 'social.html?view=profile&tab=stories';if(item.type==='work_share'||item.type==='work_visibility'||item.type==='template')return 'index.html#recentProjects';if(item.type==='message'||item.type==='group')return 'social.html?view=messages';return 'social.html?view=profile'}
 function removeEntry(item) {
   const hidden = hiddenIds(); hidden.add(item.id);
   localStorage.setItem(hiddenKey, JSON.stringify([...hidden]));
@@ -188,10 +188,6 @@ async function render() {
   try {
     const projects = await listProjects();
     for (const project of projects) events.push({ id: `project:${project.id}`, type: 'project', targetId: project.id, created: project.updated || null, text: project.name || 'Design project', projectData: project.data });
-  } catch {}
-  try {
-    const video = await loadMediaSession('video-studio-session');
-    for (const [index, clip] of (video?.clips || []).entries()) events.push({ id: `video:${clip.id || index}`, type: 'video', created: clip.updated || clip.created || null, text: clip.name || clip.title || `Video clip ${index + 1}`, mediaId: clip.mediaId, mediaType: 'video' });
   } catch {}
 
   const hidden = hiddenIds();
