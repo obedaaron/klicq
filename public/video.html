@@ -8,24 +8,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/video-editor.css?v=20261229-2">
+  <link rel="stylesheet" href="/css/video-editor.css?v=20261229-3">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/dashboard.html" aria-label="Klicqq dashboard"><span class="brand-mark">k</span><span>Klicqq</span></a>
-    <span class="top-divider" aria-hidden="true"></span>
-    <a class="back-link" href="/dashboard.html" aria-label="Back to dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h11"/></svg><span>Dashboard</span></a>
-    <div class="project-name"><span class="live-dot" aria-hidden="true"></span><input id="projectName" aria-label="Project name" value="Untitled video" autocomplete="off"></div>
-    <div class="top-spacer"></div>
-    <div class="history-actions" aria-label="Edit history"><button class="top-icon-button" id="undoButton" type="button" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 0 14h-1"/></svg></button><button class="top-icon-button" id="redoButton" type="button" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5m5 5h-9a7 7 0 0 0 0 14h1"/></svg></button></div>
-    <button class="top-button" id="openProject" type="button" title="Open saved project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v16H4v-3M3 12h12m-5-5 5 5-5 5"/></svg><span>Open</span></button>
-    <button class="top-button save-button" id="saveProject" type="button" title="Save editable project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3zM7 3v6h10V3M7 21v-8h10v8"/></svg><span>Save</span></button>
-    <button class="export-button" id="exportVideo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg><span>Export</span></button>
+  <header class="editor-chrome" aria-label="Video editor controls">
+    <div class="project-name"><span class="live-dot" aria-hidden="true"></span><input id="projectName" aria-label="Project name" value="Untitled video" autocomplete="off"><span class="project-status" id="projectStatus">New edit</span></div>
+    <div class="editor-actions" aria-label="Project controls">
+      <button class="chrome-icon" id="undoButton" type="button" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 0 14h-1"/></svg></button>
+      <button class="chrome-icon" id="redoButton" type="button" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5m5 5h-9a7 7 0 0 0 0 14h1"/></svg></button>
+      <span class="chrome-divider" aria-hidden="true"></span>
+      <button class="chrome-icon" id="openProject" type="button" aria-label="Open saved project" title="Open saved project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v16H4v-3M3 12h12m-5-5 5 5-5 5"/></svg></button>
+      <button class="chrome-icon" id="saveProject" type="button" aria-label="Save project" title="Save project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3zM7 3v6h10V3M7 21v-8h10v8"/></svg></button>
+      <button class="chrome-icon" id="helpButton" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2c-1 .7-1.6 1.1-1.6 2.5m0 3h.01"/></svg></button>
+      <button class="export-button" id="exportVideo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg><span>Export</span></button>
+    </div>
     <input id="projectFile" type="file" accept="application/json,.klicqq" hidden>
   </header>
 
   <main class="studio" aria-label="Video editing workspace">
-    <div class="studio-toolbar"><div class="toolbar-project"><span class="eyebrow">VIDEO EDITOR</span><span class="toolbar-note" id="projectStatus">Start by adding your clips</span></div><div class="toolbar-actions"><button class="tool-button" id="helpButton" type="button" title="Keyboard shortcuts"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2c-1 .7-1.6 1.1-1.6 2.5m0 3h.01"/></svg><span>Shortcuts</span></button></div></div>
     <nav class="tool-rail" aria-label="Editor tools">
       <button class="rail-tool is-active" data-tool="media" type="button" aria-label="Media" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM8 5l3 14m2-14 3 14M4 10h16M4 14h16"/></svg><span>Media</span></button>
       <button class="rail-tool" data-tool="audio" type="button" aria-label="Audio" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Z"/></svg><span>Audio</span></button>
@@ -60,9 +60,8 @@
         <div class="timeline-scroll" id="timelineScroll"><div class="timeline-content" id="timelineContent"><div class="ruler-row"><div class="track-label ruler-label">TIME</div><div class="ruler" id="ruler"><div class="playhead" id="playhead"><span></span></div></div></div><div class="track-row"><div class="track-label"><span class="track-icon video-track-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><span>VIDEO</span><button class="track-menu" type="button" aria-label="Video track options">···</button></div><div class="track-lane" data-track="video" id="videoTrack"><div class="track-empty">Drop video or image here</div></div></div><div class="track-row"><div class="track-label"><span class="track-icon audio-track-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Z"/></svg></span><span>AUDIO</span><button class="track-menu" type="button" aria-label="Audio track options">···</button></div><div class="track-lane audio-lane" data-track="audio" id="audioTrack"><div class="track-empty">Drop audio here</div></div></div><div class="track-row"><div class="track-label"><span class="track-icon text-track-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M12 5v14m-4 0h8"/></svg></span><span>TEXT</span><button class="track-menu" type="button" aria-label="Text track options">···</button></div><div class="track-lane text-lane" data-track="text" id="textTrack"><div class="track-empty">Text appears here</div></div></div><div class="playhead-line" id="playheadLine"></div></div></div>
         <div class="timeline-footer"><span id="timelineDuration">00:00</span><span class="timeline-footer-hint">Drag clips to arrange · Click a clip to adjust</span><span>Stored on this device</span></div>
       </section>
-    </section>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </main>
-  <script src="/js/identity.js"></script><script type="module" src="/js/video-editor.js?v=20261229-2"></script>
+  <script src="/js/identity.js"></script><script type="module" src="/js/video-editor.js?v=20261229-3"></script>
 </body>
 </html>
