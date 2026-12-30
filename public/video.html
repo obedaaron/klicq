@@ -1,67 +1,223 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#10110e">
-  <title>Video editor · Klicqq</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/video-editor.css?v=20261229-3">
-</head>
-<body>
-  <header class="editor-chrome" aria-label="Video editor controls">
-    <div class="project-name"><span class="live-dot" aria-hidden="true"></span><input id="projectName" aria-label="Project name" value="Untitled video" autocomplete="off"><span class="project-status" id="projectStatus">New edit</span></div>
-    <div class="editor-actions" aria-label="Project controls">
-      <button class="chrome-icon" id="undoButton" type="button" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 0 14h-1"/></svg></button>
-      <button class="chrome-icon" id="redoButton" type="button" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5m5 5h-9a7 7 0 0 0 0 14h1"/></svg></button>
-      <span class="chrome-divider" aria-hidden="true"></span>
-      <button class="chrome-icon" id="openProject" type="button" aria-label="Open saved project" title="Open saved project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v16H4v-3M3 12h12m-5-5 5 5-5 5"/></svg></button>
-      <button class="chrome-icon" id="saveProject" type="button" aria-label="Save project" title="Save project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3zM7 3v6h10V3M7 21v-8h10v8"/></svg></button>
-      <button class="chrome-icon" id="helpButton" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4 2c-1 .7-1.6 1.1-1.6 2.5m0 3h.01"/></svg></button>
-      <button class="export-button" id="exportVideo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg><span>Export</span></button>
-    </div>
-    <input id="projectFile" type="file" accept="application/json,.klicqq" hidden>
-  </header>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video editor</title>
+<style>
+:root{color-scheme:dark;--t:#eee;--m:#888;--r:#1c1c1c;--line:#262626}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:var(--t);font:12px system-ui,sans-serif;height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template:"head head head" 44px "lib stage insp" minmax(0,1fr) "lib trans insp" 42px "bar bar bar" 40px "tl tl tl" minmax(180px,38%)/340px minmax(0,1fr) 270px}
+button,input,select{font:inherit;color:inherit}
+button,select{background:#000;border:0;border-radius:4px;padding:5px 8px;cursor:pointer}
+button:hover{background:var(--r)}button:disabled{opacity:.3;cursor:default}
+:focus-visible{outline:1px solid #fff}
+svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.p{border:1px solid #555;font-weight:600}.on{background:var(--r);box-shadow:inset 0 -2px #fff}
+.row{display:flex;align-items:center;gap:4px;padding:0 8px}.sp{flex:1}
+header{grid-area:head;border-bottom:1px solid var(--line)}header>*{flex:none}
+#name{background:none;border:0;text-align:center;width:180px}
+#exp{background:#fff;color:#000;padding:5px 16px}
+#lib{grid-area:lib;display:flex;flex-direction:column;min-height:0;min-width:0;border-right:1px solid var(--line)}
+nav{display:flex;border-bottom:1px solid var(--line)}nav button{flex:1;padding:7px 0 6px;font-size:11px;color:var(--m)}nav svg{display:block;margin:0 auto 3px}nav .on{color:#fff}
+#panel{padding:10px;overflow:auto;flex:1}
+#insp{grid-area:insp;padding:10px 14px;overflow:auto;min-height:0;border-left:1px solid var(--line)}
+h2{font-size:12px;margin-bottom:10px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{padding:0 0 3px;font-size:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.grid .tile i{display:block;height:58px;border-radius:4px;background:var(--r) center/cover;margin-bottom:4px}
+aside label{display:block;color:var(--m);margin:12px 0 4px}
+aside input,aside select{width:100%;accent-color:#fff}aside select,aside input[type=text]{border:1px solid var(--line);background:#000;padding:5px}
+dl{display:grid;grid-template-columns:80px 1fr;gap:10px}dt{color:var(--m)}
+#stage{grid-area:stage;min-height:0;min-width:0;display:flex;padding:10px}
+canvas{width:100%;height:100%;object-fit:contain;touch-action:none;cursor:move}
+#trans{grid-area:trans;justify-content:center}#time{min-width:104px;margin-right:auto;font-variant-numeric:tabular-nums}
+#play{margin-right:0}#mute{margin-left:auto}
+#tools{grid-area:bar;overflow-x:auto;white-space:nowrap;border-block:1px solid var(--line)}
+#tools button{flex:none}#tools span,.mo{display:none}#tools .zoom{margin-left:auto}
+#tl{grid-area:tl;overflow:auto;position:relative;scrollbar-width:thin;scrollbar-color:#333 #000}
+#in{position:relative;min-height:100%}
+#ruler{height:24px;position:sticky;top:0;background:#000;z-index:4;color:var(--m);font-size:10px}
+#ruler span{position:absolute;top:5px;border-left:1px solid #333;padding-left:3px}
+.tr{position:relative;height:30px;margin-bottom:6px;background:#080808}.tr.v{height:60px}
+.th{position:sticky;left:0;width:88px;height:100%;background:#000;border-right:1px solid var(--line);z-index:3;display:flex;align-items:center;justify-content:center}
+.th button{padding:4px}.th svg{width:14px;height:14px}.th .off{background:#fff;color:#000}
+.c{position:absolute;top:0;bottom:0;border-radius:4px;padding:3px 8px;overflow:hidden;white-space:nowrap;cursor:pointer;border:1px solid #000;background:#222 repeat-x;background-size:auto 100%;text-shadow:0 0 4px #000}
+.c.a{background-color:#161616;background-size:100% 100%}.c.t{background:#333}.c.fx{background:#444}
+.c.on{border:2px solid #fff;z-index:2}
+.h{position:absolute;top:0;bottom:0;width:13px;background:#fff;color:#000;text-shadow:none;cursor:ew-resize;touch-action:none;display:grid;place-items:center;font-weight:700}
+#head{position:absolute;top:0;bottom:0;width:1px;background:#fff;z-index:5;pointer-events:none}
+#head:before{content:"";position:absolute;top:0;left:-5px;width:11px;height:11px;border-radius:2px 2px 6px 6px;background:#fff}
+@media(max-width:800px){
+body{grid-template:"head" 46px "stage" minmax(0,1fr) "trans" 46px "tl" 232px "bar" 66px/minmax(0,1fr)}
+#name{width:80px;min-width:0}.wide,.th{display:none}.mo{display:inline-block}
+#lib,#insp{position:fixed;left:0;right:0;bottom:66px;height:42vh;z-index:9;background:#000;border:0;border-top:1px solid #333}
+#lib:not(.open),#insp:not(.open){display:none}
+#tools button{font-size:10px;min-width:58px}#tools span{display:block}#tools .mo{display:inline-block}}
+</style>
+<link rel="stylesheet" href="./css/video-skin.css">
+<link rel="stylesheet" href="./css/video-mobile.css">
+</head><body>
+<header class="row"><span class="sp"></span><input id="name" value="Untitled video" aria-label="Project name"><span class="sp"></span>
+<button id="undo" data-i="Undo" aria-label="Undo"></button><button id="redo" data-i="Redo" aria-label="Redo"></button>
+<select id="ratio" aria-label="Aspect ratio"><option value="1920x1080">16:9</option><option value="1080x1920">9:16</option><option value="1080x1080">1:1</option><option value="1080x1350">4:5</option></select>
+<button id="exp" class="p">Export</button></header>
+<div id="lib"><nav id="nav"></nav><div id="panel"></div></div>
+<section id="stage"><canvas id="cv"></canvas></section><aside id="insp"></aside>
+<div id="trans" class="row"><span id="time"></span><button id="start" data-i="Start" aria-label="Start"></button><button id="back" data-i="Back" aria-label="Back one frame"></button><button id="play" data-i="Play" aria-label="Play"></button><button id="fwd" data-i="Forward" aria-label="Forward one frame"></button><button id="end" data-i="End" aria-label="End"></button><button id="mute" class="wide" data-i="Sound" aria-label="Mute"></button><button id="loop" data-i="Loop" aria-label="Loop"></button><button id="snap" class="wide" data-i="Snapshot" aria-label="Snapshot"></button><button id="full" data-i="Full" aria-label="Fullscreen"></button></div>
+<div id="tools" class="row"></div><div id="tl"><div id="in"></div></div>
+<input type="file" id="file" multiple accept="video/*,audio/*,image/*" hidden>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),g=cv.getContext('2d');
+const media=[];let P={v:[],a:[],t:[]},T=0,playing=false,sel=null,tab='Media',pps=40,hist=[],fut=[],muted=false,ac,out,rec;
+const FX={None:'none','Black & white':'grayscale(1)',Sepia:'sepia(.8)',Warm:'sepia(.3) saturate(1.5)',Cool:'hue-rotate(20deg) saturate(1.2)',Vivid:'saturate(1.8) contrast(1.1)',Faded:'contrast(.8) brightness(1.15)',Blur:'blur(6px)',Invert:'invert(1)',Noir:'grayscale(1) contrast(1.6)'};
+const len=c=>c.dur/c.speed;
+function lay(){for(const k of['v','a']){let s=0;for(const c of P[k]){c.start=s;s+=len(c)}}}
+const total=()=>Math.max(0,...Object.values(P).flat().map(c=>c.start+len(c)));
+const find=()=>{for(const k in P){const c=P[k].find(c=>c.id===sel);if(c)return{k,c,i:P[k].indexOf(c)}}};
+const at=k=>P[k].find(c=>T>=c.start&&T<c.start+len(c));
+function save(){hist.push(JSON.stringify(P));fut=[]}
+function edit(fn){save();fn();lay();ui()}
+const base=o=>({id:Math.random().toString(36).slice(2),start:0,in:0,dur:5,speed:1,vol:1,fx:'None',fade:'None',rot:0,flip:1,zoom:1,bri:1,con:1,sat:1,...o});
 
-  <main class="studio" aria-label="Video editing workspace">
-    <nav class="tool-rail" aria-label="Editor tools">
-      <button class="rail-tool is-active" data-tool="media" type="button" aria-label="Media" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM8 5l3 14m2-14 3 14M4 10h16M4 14h16"/></svg><span>Media</span></button>
-      <button class="rail-tool" data-tool="audio" type="button" aria-label="Audio" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Z"/></svg><span>Audio</span></button>
-      <button class="rail-tool" data-tool="text" type="button" aria-label="Add text" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M12 5v14m-4 0h8"/></svg><span>Text</span></button>
-      <button class="rail-tool" data-tool="properties" type="button" aria-label="Clip properties" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V14m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 6h6"/></svg><span>Adjust</span></button>
-    </nav>
+$('file').onchange=e=>{for(const f of e.target.files){
+ const type=f.type.split('/')[0],el=type==='image'?new Image():document.createElement(type),m={name:f.name,type,el,dur:5,thumb:''};
+ el.src=URL.createObjectURL(f);el.preload='auto';media.push(m);
+ const shot=()=>{const c=document.createElement('canvas');c.width=96;c.height=60;c.getContext('2d').drawImage(el,0,0,96,60);m.thumb=c.toDataURL();ui()};
+ if(type==='image')el.onload=shot;
+ else{el.onloadedmetadata=()=>{m.dur=el.duration;ui()};if(type==='video'){el.muted=false;el.onloadeddata=()=>{el.onseeked=()=>{el.onseeked=null;shot()};el.currentTime=Math.min(1,el.duration/2)}}else wave(f,m)}}
+ e.target.value='';ui()};
+async function wave(f,m){const x=new AudioContext(),d=(await x.decodeAudioData(await f.arrayBuffer())).getChannelData(0),c=document.createElement('canvas');c.width=600;c.height=40;const w=c.getContext('2d');w.fillStyle='#999';
+ for(let i=0,n=d.length/600|0;i<600;i++){let p=0;for(let j=0;j<n;j+=50)p=Math.max(p,Math.abs(d[i*n+j]||0));w.fillRect(i,40-p*38,1,p*38)}m.thumb=c.toDataURL();x.close();ui()}
+function add(i){const m=media[i];edit(()=>{const c=base({m:i,dur:m.dur,name:m.name});P[m.type==='audio'?'a':'v'].push(c);sel=c.id})}
+function audio(){if(!ac){ac=new AudioContext();out=ac.createMediaStreamDestination()}
+ for(const m of media)if(m.type!=='image'&&!m.node){m.node=ac.createMediaElementSource(m.el);m.node.connect(ac.destination);m.node.connect(out)}ac.resume()}
 
-    <section class="work-area" aria-label="Editor workspace">
-      <aside class="media-panel panel" id="mediaPanel" aria-label="Media library">
-        <div class="panel-heading"><div class="panel-title"><span class="eyebrow">PROJECT LIBRARY</span><h2>Media</h2></div><button class="icon-button" id="addMedia" type="button" aria-label="Import files" title="Import files"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="drawer-close" id="closeMedia" type="button" aria-label="Close media panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div>
-        <div class="media-tabs" role="tablist" aria-label="Media categories"><button class="media-tab is-active" data-filter="all" type="button">All <span id="allCount">0</span></button><button class="media-tab" data-filter="video" type="button">Video</button><button class="media-tab" data-filter="audio" type="button">Audio</button><button class="media-tab" data-filter="image" type="button">Images</button></div>
-        <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="mediaSearch" type="search" placeholder="Search files" autocomplete="off"></label>
-        <button class="drop-zone" id="dropZone" type="button"><span class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></svg></span><strong>Import your media</strong><small>Drop files here or browse</small><small>Video, audio and images</small></button>
-        <input id="mediaFiles" type="file" accept="video/*,audio/*,image/*" multiple hidden>
-        <div class="media-grid" id="mediaGrid"></div>
-        <div class="media-foot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6zM9 12l2 2 4-4"/></svg><span>Files stay on this device while you edit.</span></div>
-      </aside>
+const TF={v:{},a:{},t:{}};let loopOn=false,set=0;const mob=matchMedia('(max-width:800px)');
+function draw(){
+ g.filter='none';g.globalAlpha=1;g.fillStyle='#000';g.fillRect(0,0,cv.width,cv.height);
+ const c=!TF.v.hide&&at('v');
+ if(c){const m=media[c.m],e=m.el,w=e.videoWidth||e.width,h=e.videoHeight||e.height,p=T-c.start,left=len(c)-p;
+  if(w){g.save();g.translate(cv.width/2+(c.x||0),cv.height/2+(c.y||0));g.rotate(c.rot*Math.PI/180);const z=c.zoom*(c.kb?1+.15*p/len(c):1);g.scale(c.flip*z,z);
+   const side=c.rot%180,k=Math.min(cv.width/(side?h:w),cv.height/(side?w:h));
+   g.filter=(c.fx==='None'?'':FX[c.fx]+' ')+`brightness(${c.bri}) contrast(${c.con}) saturate(${c.sat})`;
+   if(c.fade.includes('in'))g.globalAlpha=Math.min(1,p);if(c.fade.includes('out'))g.globalAlpha=Math.min(g.globalAlpha,left);
+   g.drawImage(e,-w*k/2,-h*k/2,w*k,h*k);g.restore()}}
+ g.textAlign='center';g.textBaseline='middle';
+ if(!TF.t.hide)for(const t of P.t)if(T>=t.start&&T<t.start+len(t)){g.font=`700 ${t.size}px ${t.font||'system-ui'}`;g.fillStyle=t.color;g.shadowColor='#000';g.shadowBlur=12;g.fillText(t.text,cv.width/2,cv.height*t.y);g.shadowBlur=0}
+ if(c&&c.id===sel&&!playing&&!rec){const W=cv.width,H=cv.height;g.strokeStyle='#fff';g.lineWidth=4;g.strokeRect(4,4,W-8,H-8);g.fillStyle='#fff';for(const x of[0,W-32])for(const y of[0,H-32])g.fillRect(x,y,32,32)}
+ if(!total()){g.fillStyle='#777';g.font='40px system-ui';g.fillText('Import media to start editing',cv.width/2,cv.height/2,cv.width*.9)}
+}
+cv.onpointerdown=e=>{const c=at('v');if(!c)return;if(sel!==c.id){sel=c.id;return ui()}save();cv.setPointerCapture(e.pointerId);
+ const r=cv.getBoundingClientRect(),k=Math.max(cv.width/r.width,cv.height/r.height),x=e.clientX,y=e.clientY,ox=c.x||0,oy=c.y||0,z=c.zoom,cx=r.left+r.width/2,cy=r.top+r.height/2,d=Math.hypot(x-cx,y-cy),corner=Math.abs(x-cx)*k>cv.width*.4&&Math.abs(y-cy)*k>cv.height*.4;
+ cv.onpointermove=v=>{if(corner)c.zoom=Math.max(.2,Math.min(4,z*Math.hypot(v.clientX-cx,v.clientY-cy)/d));else{c.x=ox+(v.clientX-x)*k;c.y=oy+(v.clientY-y)*k}};
+ cv.onpointerup=cv.onpointercancel=()=>{cv.onpointermove=null;ui()}};
+function sync(){const live=new Set();
+ for(const k of['v','a']){const c=at(k);if(!c)continue;const m=media[c.m];if(m.type==='image')continue;
+  const e=m.el,want=c.in+(T-c.start)*c.speed;live.add(e);e.playbackRate=c.speed;e.volume=muted||TF[k].mute?0:c.vol;
+  if(Math.abs(e.currentTime-want)>(playing?.3:.05)&&!e.seeking)e.currentTime=want;
+  if(playing&&e.paused)e.play().catch(()=>{})}
+ for(const m of media)if(m.el.pause&&(!playing||!live.has(m.el)))m.el.pause()}
+let last=0;
+function loop(now){if(playing){T+=Math.min(.1,(now-last)/1000);if(T>=total()){if(loopOn&&!rec)T=0;else{T=total();stop()}}}last=now;sync();draw();
+ const tl=$('tl'),x=Math.round(T*pps);$('head').style.left=off()+T*pps+'px';
+ if(x!==set){set=x;if(mob.matches)tl.scrollLeft=x;else if(playing&&off()+x>tl.scrollLeft+tl.clientWidth-40)tl.scrollLeft=x}
+ $('time').textContent=fmt(T)+' / '+fmt(total());requestAnimationFrame(loop)}
+const off=()=>mob.matches?$('tl').clientWidth/2:92;
+$('tl').onscroll=()=>{if(mob.matches&&!playing&&Math.abs($('tl').scrollLeft-set)>2){set=Math.round($('tl').scrollLeft);T=Math.min(total(),set/pps)}};
+const fmt=s=>String(s/60|0).padStart(2,'0')+':'+(s%60).toFixed(1).padStart(4,'0');
+function toggle(){if(playing)return stop();if(!total())return;audio();if(T>=total())T=0;playing=true;icon('play','Pause')}
+function stop(){playing=false;icon('play','Play');if(rec){rec.stop();rec=null}}
 
-      <section class="preview-panel panel" aria-label="Video preview">
-        <div class="preview-topline"><div class="preview-label-group"><span class="eyebrow">CANVAS</span><span class="preview-project" id="previewSize">16:9 · 1080p</span></div><button class="ratio-button" id="ratioToggle" type="button" aria-label="Change canvas ratio" title="Change canvas ratio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 9h4m-4 3h2m6-3h2m-2 3h2m-9 3h4"/></svg><span>Ratio</span></button><button class="icon-button compact" id="fullscreenPreview" type="button" title="Toggle preview size" aria-label="Toggle preview size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg></button></div>
-        <div class="preview-stage-wrap"><div class="preview-stage" id="previewStage" data-ratio="16:9"><video id="previewVideo" playsinline preload="metadata" hidden></video><img id="previewImage" alt="Selected image" hidden><div class="preview-empty" id="previewEmpty"><button class="preview-upload" id="emptyImport" type="button" aria-label="Add media"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></svg></button><strong>Bring your footage in</strong><span>Import clips, images, and audio to start your edit.</span><button class="preview-import-link" type="button" id="previewImportText">Choose files</button></div><div class="preview-title" id="previewTitle" hidden></div><div class="preview-vignette"></div></div></div>
-        <div class="player-controls"><button class="round-control" id="previousFrame" type="button" aria-label="Previous frame" title="Previous frame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14m12-12L8 12l10 5z"/></svg></button><button class="play-control" id="playButton" type="button" aria-label="Play" title="Play" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></button><button class="round-control" id="nextFrame" type="button" aria-label="Next frame" title="Next frame"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 7l10 5-10 5z"/></svg></button><span class="timecode" id="currentTime">00:00</span><span class="time-sep">/</span><span class="timecode muted" id="totalTime">00:00</span><div class="player-spacer"></div><button class="round-control" id="mutePreview" type="button" aria-label="Mute preview" title="Mute preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4zM17 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg></button></div>
-        <div class="preview-tip" id="previewTip">Your preview will show here once you add media.</div>
-      </section>
+const TOOLS={
+ 'Split':()=>cut((c,p)=>[{...c,dur:p},{...c,id:base().id,in:c.in+p,dur:c.dur-p,start:c.start+p/c.speed}]),
+ 'Trim start':()=>cut((c,p)=>[{...c,in:c.in+p,dur:c.dur-p,start:c.start+p/c.speed}]),
+ 'Trim end':()=>cut((c,p)=>[{...c,dur:p}]),
+ 'Duplicate':()=>act((l,i,c)=>l.splice(i+1,0,{...c,id:base().id,start:c.start+len(c)})),
+ 'Move left':()=>act((l,i)=>i&&l.splice(i-1,0,...l.splice(i,1))),
+ 'Move right':()=>act((l,i)=>l.splice(i+1,0,...l.splice(i,1))),
+ 'Rotate':()=>act((l,i,c)=>c.rot=(c.rot+90)%360),
+ 'Flip':()=>act((l,i,c)=>c.flip*=-1),
+ 'Delete':()=>act((l,i)=>l.splice(i,1)),
+ 'Zoom out':()=>{pps=Math.max(10,pps/1.5);ui()},'Zoom in':()=>{pps=Math.min(200,pps*1.5);ui()}
+};
+function act(fn){const f=find();if(f&&!TF[f.k].lock)edit(()=>fn(P[f.k],f.i,f.c))}
+function cut(fn){const f=find();if(!f)return;const p=(T-f.c.start)*f.c.speed;if(p>.05&&p<f.c.dur-.05)act((l,i,c)=>l.splice(i,1,...fn(c,p)))}
 
-      <aside class="inspector-panel panel" id="inspectorPanel" aria-label="Clip properties" aria-hidden="true"><div class="panel-heading inspector-heading"><div class="panel-title"><span class="eyebrow">SELECTED CLIP</span><h2>Adjust</h2></div><span class="inspector-type" id="inspectorType">PROJECT</span><button class="drawer-close" id="closeInspector" type="button" aria-label="Close clip properties"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div><div class="inspector-scroll" id="inspectorContent"><div class="inspector-empty"><span class="inspector-empty-icon">⌁</span><strong>Nothing selected yet</strong><p>Select a clip on your timeline to adjust it.</p></div></div><div class="inspector-bottom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6z"/></svg><span id="saveHint">All changes are local</span></div></aside>
-      <button class="drawer-scrim" id="drawerScrim" type="button" aria-label="Close panel"></button>
-    </section>
+const el=(tag,props,parent)=>{const n=Object.assign(document.createElement(tag),props);parent&&parent.append(n);return n};
+function field(box,label,c,key,attrs){el('label',{textContent:label},box);
+ const i=el(attrs.options?'select':'input',{},box);
+ if(attrs.options)attrs.options.forEach(o=>el('option',{textContent:o},i));else Object.assign(i,attrs);
+ i.value=c[key];i.onfocus=i.onpointerdown=()=>i.was=JSON.stringify(P);
+ i.oninput=()=>{c[key]=attrs.type==='range'?+i.value:i.value;lay()};
+ i.onchange=()=>{if(i.was){hist.push(i.was);fut=[];i.was=0}ui()}}
 
-    <section class="timeline-panel panel" aria-label="Editing timeline">
-        <div class="timeline-header"><div class="timeline-title"><span class="eyebrow">SEQUENCE</span><h2>Timeline</h2><span class="clip-count" id="clipCount">0 clips</span></div><div class="timeline-actions"><button class="timeline-button" id="addText" type="button" title="Add a title layer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M12 5v14m-4 0h8"/></svg><span>Text</span></button><button class="timeline-button" id="splitClip" type="button" disabled title="Split selected clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 8 16M5 6l3-2 2 3-3 2zm12 10 3 2-3 2-2-3z"/></svg><span>Split</span></button><button class="timeline-button" id="deleteClip" type="button" disabled title="Delete selected clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg><span>Delete</span></button><span class="timeline-divider"></span><button class="timeline-button zoom-step" id="zoomOut" type="button" aria-label="Zoom out">−</button><input id="timelineZoom" type="range" min="60" max="160" value="100" aria-label="Timeline zoom"><button class="timeline-button zoom-step" id="zoomIn" type="button" aria-label="Zoom in">＋</button></div></div>
-        <div class="timeline-scroll" id="timelineScroll"><div class="timeline-content" id="timelineContent"><div class="ruler-row"><div class="track-label ruler-label">TIME</div><div class="ruler" id="ruler"><div class="playhead" id="playhead"><span></span></div></div></div><div class="track-row"><div class="track-label"><span class="track-icon video-track-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span><span>VIDEO</span><button class="track-menu" type="button" aria-label="Video track options">···</button></div><div class="track-lane" data-track="video" id="videoTrack"><div class="track-empty">Drop video or image here</div></div></div><div class="track-row"><div class="track-label"><span class="track-icon audio-track-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Z"/></svg></span><span>AUDIO</span><button class="track-menu" type="button" aria-label="Audio track options">···</button></div><div class="track-lane audio-lane" data-track="audio" id="audioTrack"><div class="track-empty">Drop audio here</div></div></div><div class="track-row"><div class="track-label"><span class="track-icon text-track-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M12 5v14m-4 0h8"/></svg></span><span>TEXT</span><button class="track-menu" type="button" aria-label="Text track options">···</button></div><div class="track-lane text-lane" data-track="text" id="textTrack"><div class="track-empty">Text appears here</div></div></div><div class="playhead-line" id="playheadLine"></div></div></div>
-        <div class="timeline-footer"><span id="timelineDuration">00:00</span><span class="timeline-footer-hint">Drag clips to arrange · Click a clip to adjust</span><span>Stored on this device</span></div>
-      </section>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  </main>
-  <script src="/js/identity.js"></script><script type="module" src="/js/video-editor.js?v=20261229-3"></script>
-</body>
-</html>
+const I={Media:'M3 6h18v13H3zM10 9.5v6l5-3z',Audio:'M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4',Text:'M4 5h16M12 5v15',Effects:'M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z',Fades:'M3 19L21 5v14z',
+Undo:'M9 5L4 10l5 5M4 10h10a6 6 0 010 10',Redo:'M15 5l5 5-5 5M20 10H10a6 6 0 000 10',Start:'M6 5v14M19 5l-9 7 9 7z',End:'M18 5v14M5 5l9 7-9 7z',Back:'M15 6l-7 6 7 6',Forward:'M9 6l7 6-7 6',Play:'M7 4l13 8-13 8z',Pause:'M8 5v14M16 5v14',
+Sound:'M4 9h4l5-4v14l-5-4H4zM17 9a4 4 0 010 6',Muted:'M4 9h4l5-4v14l-5-4H4zM16 9l5 6M21 9l-5 6',Loop:'M5 12V9a2 2 0 012-2h12l-3-3M19 12v3a2 2 0 01-2 2H5l3 3',Snapshot:'M3 7h5l2-2h4l2 2h5v12H3zM12 10a3 3 0 100 6 3 3 0 000-6',Full:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
+Split:'M12 3v18M8 7H4v10h4M16 7h4v10h-4','Trim start':'M12 3v18M16 7h4v10h-4M4 7l4 10M8 7L4 17','Trim end':'M12 3v18M8 7H4v10h4M16 7l4 10M20 7l-4 10',Duplicate:'M8 8h12v12H8zM4 16V4h12','Move left':'M20 12H5M10 7l-5 5 5 5','Move right':'M4 12h15M14 7l5 5-5 5',Rotate:'M5 12a7 7 0 107-7H8M11 2L8 5l3 3',Flip:'M12 3v18M8 7l-5 10h5zM16 7l5 10h-5z',Delete:'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13','Ken Burns':'M3 3h18v18H3zM10 10h8v8h-8z',
+'Zoom out':'M10 4a6 6 0 100 12 6 6 0 000-12M15 15l5 5M7 10h6','Zoom in':'M10 4a6 6 0 100 12 6 6 0 000-12M15 15l5 5M7 10h6M10 7v6',Plus:'M12 4v16M4 12h16',Adjust:'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',lock:'M6 11h12v9H6zM9 11V8a3 3 0 016 0v3',mute:'M4 9h4l5-4v14l-5-4H4zM16 9l5 6M21 9l-5 6',hide:'M3 12s3-6 9-6 9 6 9 6-3 6-9 6-9-6-9-6M4 4l16 16'};
+const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
+const icon=(id,n)=>{$(id).innerHTML=svg(n);$(id).ariaLabel=$(id).title=n};
+document.querySelectorAll('[data-i]').forEach(b=>{b.innerHTML=svg(b.dataset.i);b.title=b.ariaLabel});
+function open(n){tab=n;$('insp').classList.remove('open');$('lib').classList.add('open');ui()}
+function trim(e,k,c,side){e.stopPropagation();if(TF[k].lock)return;save();const x=e.clientX,o={...c},max=k!=='t'&&media[c.m].type!=='image'?media[c.m].dur:999;
+ const move=v=>{let d=(v.clientX-x)/pps*c.speed;if(side){c.dur=Math.max(.2,Math.min(max-c.in,o.dur+d))}else{d=Math.max(k==='t'?-o.start:-o.in,Math.min(o.dur-.2,d));c.dur=o.dur-d;if(k==='t')c.start=o.start+d;else c.in=o.in+d}lay();ui()};
+ const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
+function ui(){
+ $('nav').innerHTML='';for(const n of['Media','Audio','Text','Effects','Fades'])el('button',{innerHTML:svg(n)+n,className:n===tab?'on':'',onclick:()=>open(n)},$('nav'));
+ const box=$('panel');box.innerHTML='';const f=find();
+ el('button',{textContent:'✕ Close',className:'mo',onclick:()=>$('lib').classList.remove('open')},box);
+ if(tab==='Media'||tab==='Audio'){el('button',{textContent:'+ Import',className:'p',style:'width:100%;padding:10px',onclick:()=>$('file').click()},box);
+  const gr=el('div',{className:'grid',style:'margin-top:10px'},box);media.forEach((m,i)=>{if((m.type==='audio')!==(tab==='Audio'))return;const b=el('button',{className:'tile',title:'Add to timeline',onclick:()=>{add(i);$('lib').classList.remove('open')}},gr);el('i',{},b).style.backgroundImage=`url(${m.thumb})`;b.append(m.name)})}
+ else if(tab==='Text'){const gr=el('div',{className:'grid'},box);for(const[n,size,y]of[['Title',120,.5],['Subtitle',70,.68],['Caption',48,.88]])el('button',{textContent:n,className:'p',onclick:()=>{edit(()=>{const c=base({text:n,size,y,color:'#ffffff',font:'system-ui',dur:3,start:T});P.t.push(c);sel=c.id});$('lib').classList.remove('open')}},gr)}
+ else if(f&&f.k==='v'){const gr=el('div',{className:'grid'},box),key=tab==='Effects'?'fx':'fade';for(const n of key==='fx'?Object.keys(FX):['None','Fade in','Fade out','Fade in and out'])el('button',{textContent:n,className:f.c[key]===n?'p on':'p',onclick:()=>edit(()=>f.c[key]=n)},gr)}
+ else el('p',{textContent:'Select a video or image clip first.'},box);
+ const ins=$('insp');ins.innerHTML='';
+ el('button',{textContent:'✕ Close',className:'mo',onclick:()=>ins.classList.remove('open')},ins);el('h2',{textContent:'Details'},ins);
+ if(f){const c=f.c,r=(l,k,min,max,step=.05)=>field(ins,l,c,k,{type:'range',min,max,step});
+  if(f.k==='t'){field(ins,'Text',c,'text',{type:'text'});field(ins,'Font',c,'font',{options:['system-ui','serif','monospace','cursive','Impact']});field(ins,'Color',c,'color',{type:'color'});r('Size','size',20,220,2);r('Vertical position','y',.05,.95)}
+  else{r('Speed','speed',.25,4,.25);r('Volume','vol',0,1);if(f.k==='v'){r('Zoom','zoom',.2,4);r('Brightness','bri',.3,1.7);r('Contrast','con',.3,1.7);r('Saturation','sat',0,2)}}}
+ else{const d=el('dl',{},ins);for(const[a,b]of[['Frame size',cv.width+' × '+cv.height],['Duration',fmt(total())],['Media files',media.length]]){el('dt',{textContent:a},d);el('dd',{textContent:b},d)}}
+ const bar=$('tools');bar.innerHTML='';const btn=(n,fn,dis,cls='')=>el('button',{innerHTML:svg(n)+'<span>'+n+'</span>',title:n,ariaLabel:n,onclick:fn,disabled:dis,className:cls},bar);
+ btn('Plus',()=>{open('Media');$('file').click()},false,'mo');
+ for(const n of['Media','Audio','Text','Effects','Fades'])btn(n,()=>open(n),false,'mo');
+ btn('Adjust',()=>{$('lib').classList.remove('open');ins.classList.toggle('open')},!f,'mo');
+ for(const n of['Split','Trim start','Trim end','Delete','Duplicate','Move left','Move right','Rotate','Flip'])btn(n,TOOLS[n],!f||TF[f.k].lock);
+ btn('Ken Burns',()=>act((l,i,c)=>c.kb=!c.kb),f?.k!=='v',f?.c.kb?'on':'');
+ btn('Zoom out',TOOLS['Zoom out'],false,'zoom');btn('Zoom in',TOOLS['Zoom in']);
+ const tl=$('in'),o=off();tl.innerHTML='';tl.style.width=o+Math.max($('tl').clientWidth-o,total()*pps+(mob.matches?o:200))+'px';
+ const ru=el('div',{id:'ruler',onpointerdown:e=>{T=Math.max(0,Math.min(total(),(e.clientX-ru.getBoundingClientRect().left-off())/pps))}},tl);
+ for(let q=0;q<total()+30;q+=pps<30?10:5)el('span',{textContent:fmt(q).slice(0,5),style:`left:${o+q*pps}px`},ru);
+ const fxl=P.v.filter(c=>c.fx!=='None');
+ for(const[k,list]of[['t',P.t],['fx',fxl],['v',P.v],['a',P.a]]){if(k==='fx'&&!list.length)continue;const tr=el('div',{className:'tr '+k},tl);
+  if(k!=='fx'){const h=el('div',{className:'th'},tr);for(const key of['lock','mute','hide']){if((key==='mute'&&k==='t')||(key==='hide'&&k==='a'))continue;el('button',{innerHTML:svg(key),title:key+' track',ariaLabel:key+' track',className:TF[k][key]?'off':'',onclick:()=>{TF[k][key]=!TF[k][key];ui()}},h)}}
+  for(const c of list){const d=el('div',{className:`c ${k}`+(c.id===sel&&k!=='fx'?' on':''),textContent:k==='fx'?c.fx:c.text??c.name,onclick:()=>{sel=c.id;ui()}},tr);d.style.left=o+c.start*pps+'px';d.style.width=len(c)*pps+'px';
+   if(k==='v'||k==='a')d.style.backgroundImage=`url(${media[c.m].thumb})`;
+   if(c.id===sel&&k!=='fx'){d.style.padding='3px 17px';for(const side of[0,1])el('div',{className:'h',textContent:side?'›':'‹',style:side?'right:0':'left:0',onpointerdown:e=>trim(e,k,c,side),onclick:e=>e.stopPropagation()},d)}}}
+ el('div',{id:'head'},tl);$('undo').disabled=!hist.length;$('redo').disabled=!fut.length}
+function jump(a,b){if(!a.length)return;b.push(JSON.stringify(P));P=JSON.parse(a.pop());ui()}
+$('undo').onclick=()=>jump(hist,fut);$('redo').onclick=()=>jump(fut,hist);
+$('play').onclick=toggle;$('start').onclick=()=>T=0;$('end').onclick=()=>T=total();
+$('mute').onclick=()=>{muted=!muted;icon('mute',muted?'Muted':'Sound');$('mute').title=$('mute').ariaLabel=muted?'Unmute':'Mute'};
+$('ratio').onchange=e=>{[cv.width,cv.height]=e.target.value.split('x').map(Number);ui()};
+$('full').onclick=()=>$('stage').requestFullscreen();
+function dl(blob,ext){el('a',{href:URL.createObjectURL(blob),download:$('name').value+'.'+ext}).click()}
+$('snap').onclick=()=>{const k=sel;sel=null;draw();sel=k;cv.toBlob(b=>dl(b,'png'))};
+$('exp').onclick=()=>{if(!total())return $('file').click();stop();audio();T=0;
+ const s=cv.captureStream(30);out.stream.getAudioTracks().forEach(t=>s.addTrack(t));
+ const parts=[];rec=new MediaRecorder(s);rec.ondataavailable=e=>parts.push(e.data);
+ rec.onstop=()=>dl(new Blob(parts,{type:parts[0].type}),parts[0].type.includes('mp4')?'mp4':'webm');
+ rec.start();toggle()};
+onkeydown=e=>{if(e.target.matches('input,select'))return;const k={' ':toggle,s:TOOLS.Split,Delete:TOOLS.Delete}[e.key];if(k){e.preventDefault();k()}};
+$('loop').onclick=e=>{loopOn=!loopOn;e.currentTarget.classList.toggle('on',loopOn)};$('back').onclick=()=>T=Math.max(0,T-1/30);$('fwd').onclick=()=>T=Math.min(total(),T+1/30);mob.onchange=()=>ui();cv.width=1920;cv.height=1080;ui();requestAnimationFrame(loop);
+</script>
+<script src="./js/video-skin.js"></script>
+<script src="./js/video-mobile.js"></script>
+<script src="./js/video-tracks.js"></script>
+<script src="./js/video-styles.js"></script>
+<script src="./js/video-text.js"></script>
+<script src="./js/video-sticker.js"></script>
+<script src="./js/video-controls.js"></script>
+<script src="./js/video-tools.js"></script>
+<script src="./js/video-theme.js"></script>
+<script src="./js/video-mobile-layout.js"></script>
+<script src="./js/video-extras.js"></script>
+</body></html>

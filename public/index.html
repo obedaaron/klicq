@@ -128,12 +128,18 @@
     .button.outline{background-image:linear-gradient(90deg,#fff 50%,transparent 50%)!important;border-color:#fff8!important;color:#fff!important}
     .button:hover,.button:focus-visible{background-position:0 0!important;border-color:#fff!important;color:#171816!important;transform:none;box-shadow:none}
     .button.outline:not(:hover):not(:focus-visible){border-color:#fff8!important;color:#fff!important}
+    /* Join Klicqq: white wipes in from right to left */
+    .hero .actions .button.outline{background-image:linear-gradient(90deg,transparent 50%,#fff 50%)!important;background-position:0 0!important}
+    .hero .actions .button.outline:hover,.hero .actions .button.outline:focus-visible{background-position:100% 0!important}
+    /* Open workspace: white slides in from a random side */
+    header .button.random{position:relative;overflow:hidden;isolation:isolate;background:var(--sun)!important}
+    header .button.random::before{content:"";position:absolute;inset:-1px;z-index:-1;background:#fff;translate:-102% 0}
   </style>
 </head>
 <body>
   <header class="page"><a class="brand" href="index.html">KLICQQ</a><nav aria-label="Main navigation"><a href="#make">Tools</a><a href="#watch">How it works</a><a href="pricing.html">Pricing</a><a class="button" href="dashboard.html">Open workspace</a></nav></header>
   <main class="page">
-    <section class="hero"><div class="hero-bg" aria-hidden="true"><video class="on" src="/assets/videos/1.mp4" autoplay muted playsinline preload="auto"></video><video src="/assets/videos/2.mp4" muted playsinline preload="metadata"></video></div><h1>Edit, clip and share<br><span>in one place.</span></h1><p>Turn long videos into short ones and design the graphics to go with them.</p><div class="actions"><a class="button" href="clipper.html">Make a clip</a><a class="button outline" href="dashboard.html">Get into Klicqq</a></div></section>
+    <section class="hero"><div class="hero-bg" aria-hidden="true"><video class="on" src="/assets/videos/1.mp4" autoplay muted playsinline preload="auto"></video><video src="/assets/videos/2.mp4" muted playsinline preload="metadata"></video></div><h1>Your best bits,<br><span>ready to post.</span></h1><p>Clip the highlights, style them and share.</p><div class="actions"><a class="button" href="clipper.html">Make a clip</a><a class="button outline" href="dashboard.html">Join Klicqq</a></div></section>
     <section class="show"><h2>Turn raw footage into clips people replay</h2><div class="show-grid"><div class="stage"><video id="showVideo" src="/assets/videos/3.mp4" muted loop playsinline preload="metadata"></video><button class="sound" type="button" aria-pressed="false"><span>🔇 Sound off</span></button></div><div class="show-copy"><h3>Made for short-video creators</h3><div class="tabs"><div class="tab"><strong>Move between shots</strong><span>Make one moment flow into the next.</span></div><div class="tab"><strong>Plan the shot</strong><span>Film with the edit in mind, so the cuts feel easy.</span></div><div class="tab"><strong>Tighten the edit</strong><span>Trim the slow parts and keep people watching.</span></div><div class="tab"><strong>Try a new idea</strong><span>Borrow a technique and make it your own.</span></div></div><a class="button" href="clipper.html">Open the clipper</a></div></div></section>
     <section class="block" id="make"><h2>Everything you need to create</h2><div class="bento"><a class="tool wide" href="editor.html?blank=1"><img src="https://images.unsplash.com/photo-1758553026412-bc1da0ebd366?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="" loading="lazy" decoding="async"><span class="tool-text"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg></i><strong>Design studio</strong><span>Thumbnails, posts and flyers.</span></span></a><a class="tool" href="clipper.html"><img src="https://images.unsplash.com/photo-1515634928627-2a4e0dae3ddf?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="" loading="lazy" decoding="async"><span class="tool-text"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 9L20 18M8.5 15L20 6"/></svg></i><strong>Video clipper</strong><span>Trim long videos into short ones.</span></span></a><a class="tool" href="social.html"><img src="https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="" loading="lazy" decoding="async"><span class="tool-text"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-8 12-8 12 0M16 5a3.5 3.5 0 010 7M17 14c3 0 4 3 4 6"/></svg></i><strong>Meet</strong><span>Discover work and collaborate.</span></span></a><a class="tool" href="social.html?view=live"><img src="https://images.unsplash.com/photo-1560785219-cc81ab373cd3?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="" loading="lazy" decoding="async"><span class="tool-text"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M8 16a6 6 0 010-8M16 8a6 6 0 010 8M5 19a10 10 0 010-14M19 5a10 10 0 010 14"/></svg></i><strong>Live</strong><span>Go live and chat with viewers.</span></span></a><a class="tool wide" href="dashboard.html"><img src="https://images.unsplash.com/photo-1497015289639-54688650d173?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="" loading="lazy" decoding="async"><span class="tool-text"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></i><strong>Workspace</strong><span>Keep your projects together.</span></span></a></div></section>
     <section class="block" id="watch"><h2>From long video to short clip</h2><div class="grid steps"><div><img src="https://images.unsplash.com/photo-1611784728558-6c7d9b409cdf?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="" loading="lazy" decoding="async"><b>1</b><h3>Add your video</h3><p>Open it in the clipper.</p></div><div><img src="https://images.unsplash.com/photo-1758613655581-0e3491b0f556?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="" loading="lazy" decoding="async"><b>2</b><h3>Trim the best part</h3><p>Keep the moment worth replaying.</p></div><div><img src="https://images.unsplash.com/photo-1763280290224-1b7ed510a31e?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="" loading="lazy" decoding="async"><b>3</b><h3>Share it</h3><p>Post it and show other creators.</p></div></div></section>
@@ -185,5 +191,30 @@
 
 
 
+<script>
+  (() => {
+    const button = document.querySelector('header .button');
+    const sides = ['-102% 0', '102% 0', '0 -102%', '0 102%']; // left, right, top, bottom
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    let side = sides[0], last;
+    button.classList.add('random');
+    const slide = (from, to) => {
+      const previous = last;
+      last = button.animate([{ translate: from }, { translate: to }],
+        { pseudoElement: '::before', duration: still.matches ? 0 : 350, easing: 'ease', fill: 'forwards' });
+      previous?.cancel();
+    };
+    const enter = () => {
+      const choices = sides.filter(s => s !== side);
+      side = choices[Math.floor(Math.random() * choices.length)];
+      slide(side, '0 0');
+    };
+    const leave = () => slide('0 0', side);
+    button.addEventListener('mouseenter', enter);
+    button.addEventListener('mouseleave', leave);
+    button.addEventListener('focus', enter);
+    button.addEventListener('blur', leave);
+  })();
+</script>
 </body>
 </html>
